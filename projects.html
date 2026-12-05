@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Selected websites and interface concepts by Faiz Hadif." name="description"/><title>Projects | Faiz Hadif</title><link href="images/faizhadif.ico" rel="icon" sizes="any"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/><script src="assets/theme-init.js"></script><link href="assets/tailwind.css" rel="stylesheet"/><link href="assets/portfolio.css" rel="stylesheet"/></head><body><div aria-hidden="true" id="top"></div><div class="fixed inset-0 pointer-events-none z-[1] select-none opacity-[0.03] portfolio-grid-overlay" style="background-image: linear-gradient(var(--portfolio-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--portfolio-grid-line) 1px, transparent 1px); background-size: 100px 100px; mask-image: radial-gradient(circle at center, black, transparent 80%); -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);">
+</div><header class="fixed inset-x-0 top-6 z-50 px-4 sm:px-6">
+<nav aria-label="Primary" class="glass-header w-full rounded-full px-4 py-3 sm:px-7 sm:py-3.5">
+<div class="flex items-center justify-between gap-5 xl:gap-8">
+<div class="flex min-w-0 items-center gap-6 xl:gap-10">
+<a class="pl-3 text-xl tracking-tighter font-medium font-display text-white translate-y-[1px] sm:pl-0 whitespace-nowrap" data-hero-role="badge" data-hero-seq="" href="index.html" style="--hero-delay: 50ms">
+                        faiz<span class="font-normal text-zinc-400">hadif</span>
+</a>
+<div class="hidden lg:block h-6 w-px bg-white/10"></div>
+<ul class="header-nav-list hidden lg:flex text-sm font-medium"><li><a class="header-nav-link" data-page-link="home" href="index.html" style="--hero-delay: 120ms">Home</a></li><li><a class="header-nav-link" data-page-link="about" href="about.html" style="--hero-delay: 155ms">About</a></li><li><a class="header-nav-link" data-page-link="education" href="education.html" style="--hero-delay: 190ms">Education</a></li><li><a aria-current="page" class="header-nav-link is-active" data-page-link="projects" href="projects.html" style="--hero-delay: 225ms">Projects</a></li><li><a class="header-nav-link" data-page-link="qualities" href="qualities.html" style="--hero-delay: 260ms">Qualities</a></li><li><a class="header-nav-link" data-page-link="contact" href="contact.html" style="--hero-delay: 295ms">Contact</a></li></ul>
+</div>
+<div class="flex shrink-0 items-center gap-3 xl:gap-5 pr-1 sm:pr-0">
+<div aria-label="Color theme" class="theme-toggle theme-toggle-desktop" role="group">
+<span aria-hidden="true" class="theme-toggle-indicator"></span>
+<button aria-label="Switch to light theme" aria-pressed="false" class="theme-toggle-option" data-theme-choice="light" type="button"><i aria-hidden="true" class="bi bi-sun-fill"></i></button>
+<button aria-label="Switch to dark theme" aria-pressed="true" class="theme-toggle-option" data-theme-choice="dark" type="button"><i aria-hidden="true" class="bi bi-moon-stars-fill"></i></button>
+</div>
+<a aria-label="Open contact details" class="hidden lg:inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-5 py-[6px] text-sm font-medium text-zinc-200 hover:border-white/30 hover:text-white transition whitespace-nowrap portfolio-header-cta" href="contact.html">Get in touch</a>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="ml-1 p-2 text-2xl text-zinc-300 hover:text-white transition lg:hidden" id="mobileMenuBtn" type="button">
+<i class="bi bi-list"></i>
+</button>
+</div>
+</div>
+</nav>
+<div aria-hidden="true" class="mobile-menu-backdrop hidden lg:hidden" id="mobileMenuBackdrop"></div>
+<section aria-hidden="true" class="mobile-menu-shell hidden lg:hidden mt-3" id="mobileMenu">
+<div class="mobile-menu-panel rounded-3xl px-4 py-4 shadow-2xl">
+<ul class="grid grid-cols-2 gap-2"><li><a class="mobile-menu-link" data-mobile-link="" data-page-link="home" href="index.html" style="--menu-delay: 20ms"><span>Home</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li><li><a class="mobile-menu-link" data-mobile-link="" data-page-link="about" href="about.html" style="--menu-delay: 52ms"><span>About</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li><li><a class="mobile-menu-link" data-mobile-link="" data-page-link="education" href="education.html" style="--menu-delay: 84ms"><span>Education</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li><li><a aria-current="page" class="mobile-menu-link is-active" data-mobile-link="" data-page-link="projects" href="projects.html" style="--menu-delay: 116ms"><span>Projects</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li><li><a class="mobile-menu-link" data-mobile-link="" data-page-link="qualities" href="qualities.html" style="--menu-delay: 148ms"><span>Qualities</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li><li class="col-span-2"><a class="mobile-menu-link" data-mobile-link="" data-page-link="contact" href="contact.html" style="--menu-delay: 180ms"><span>Contact</span><i class="bi bi-arrow-right-short text-zinc-500"></i></a></li></ul>
+<div class="theme-toggle-row"><span class="theme-toggle-label">Theme</span><div aria-label="Color theme" class="theme-toggle" role="group"><span aria-hidden="true" class="theme-toggle-indicator"></span><button aria-label="Switch to light theme" aria-pressed="false" class="theme-toggle-option" data-theme-choice="light" type="button"><i aria-hidden="true" class="bi bi-sun-fill"></i></button><button aria-label="Switch to dark theme" aria-pressed="true" class="theme-toggle-option" data-theme-choice="dark" type="button"><i aria-hidden="true" class="bi bi-moon-stars-fill"></i></button></div></div><a class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-3 text-sm font-medium text-zinc-100 hover:border-white/25 hover:text-white transition mt-3 portfolio-header-cta" href="contact.html">Get in touch</a>
+</div>
+</section>
+</header><main class="w-full relative z-10"><section aria-labelledby="projects-title" class="px-6 md:px-12 xl:px-24 max-w-[1400px] mx-auto pt-32 pb-24 sm:pt-40 sm:pb-32" id="projects">
+<div id="works">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<div>
+<p class="text-[#00ff73] text-xs font-mono tracking-widest uppercase mb-4">03. Selected Works</p>
+<h1 class="text-4xl sm:text-5xl font-display text-white tracking-tight" id="projects-title">Selected work.</h1>
+<p class="text-sm text-zinc-400 mt-3 max-w-2xl">Selected websites and interface work, with a focus on clear user journeys.</p>
+</div>
+<!-- PORTFOLIO FILTER TABS -->
+<div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] shrink-0" role="tablist">
+<button class="portfolio-tab-btn px-4 py-2 rounded-full text-xs font-mono font-semibold bg-[#00ff73] text-black transition-all duration-200" data-portfolio-filter="all" type="button">
+                            All Work <span class="ml-1 opacity-70">(8)</span>
+</button>
+<button class="portfolio-tab-btn px-4 py-2 rounded-full text-xs font-mono font-medium text-zinc-400 hover:text-white transition-all duration-200" data-portfolio-filter="live" type="button">
+                            Live Websites <span class="ml-1 opacity-70">(7)</span>
+</button>
+<button class="portfolio-tab-btn px-4 py-2 rounded-full text-xs font-mono font-medium text-zinc-400 hover:text-white transition-all duration-200" data-portfolio-filter="mockup" type="button">
+                            UI/UX Mockups <span class="ml-1 opacity-70">(1)</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16" id="projectGrid">
+<article class="group portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image to visit
+                                    website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit Banner Kangaq website" class="block w-full h-full" href="https://bannerkangaq.com" rel="noopener noreferrer" target="_blank">
+<img alt="Banner Kangaq Printing Order - eCommerce" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/bannerkangaq-ecommerce.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">Banner Kangaq Printing Order -
+                                    eCommerce</h3>
+<p class="text-sm text-zinc-500">Frontend / Backend Integration</p>
+<p class="text-sm text-zinc-400 mt-2">Printing order flow with file uploads, pricing, cart, and checkout.</p>
+<p class="text-xs text-zinc-500 mt-2">Includes print options, dynamic pricing, and cart management.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-php"></i>PHP</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-database"></i>MySQL</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-bootstrap"></i>Bootstrap</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj1" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2025</p>
+</div>
+</article>
+<article class="group md:mt-24 portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image to visit
+                                    website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit MEDIgreen website" class="block w-full h-full" href="https://medigreen.my" rel="noopener noreferrer" target="_blank">
+<img alt="MEDIgreen - Online Product Ordering" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/medigreen-ecommerce.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">MEDIgreen - Online Product Ordering
+                                </h3>
+<p class="text-sm text-zinc-500">UI/UX / Ecommerce Flow</p>
+<p class="text-sm text-zinc-400 mt-2">E-commerce flow for browsing products and placing orders.</p>
+<p class="text-xs text-zinc-500 mt-2">Includes a product catalog, cart, and payment-ready checkout.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-php"></i>PHP</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-database"></i>MySQL</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj2" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2024</p>
+</div>
+</article>
+<article class="group portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image to visit
+                                    website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit DH Education website" class="block w-full h-full" href="https://thedheducation.com" rel="noopener noreferrer" target="_blank">
+<img alt="DH Education - Educational Website" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/dheducation.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">DH Education - Educational Website</h3>
+<p class="text-sm text-zinc-500">Content Architecture / Web</p>
+<p class="text-sm text-zinc-400 mt-2">Education site with structured, easy-to-read content.</p>
+<p class="text-xs text-zinc-500 mt-2">Uses a consistent layout and content hierarchy across pages.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj3" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2024</p>
+</div>
+</article>
+<article class="group md:mt-24 portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image to visit
+                                    website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit Tahfiz Mahir Jaya website" class="block w-full h-full" href="https://tahfizmahirjaya.com" rel="noopener noreferrer" target="_blank">
+<img alt="Tahfiz Mahir Jaya - Corporate Website" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/tahfiz-mahir-jaya.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">Tahfiz Mahir Jaya - Corporate Website
+                                </h3>
+<p class="text-sm text-zinc-500">Institutional Profile Website</p>
+<p class="text-sm text-zinc-400 mt-2">Institutional profile with program details and registration links.</p>
+<p class="text-xs text-zinc-500 mt-2">Highlights the institution, its programs, and contact details.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-css"></i>CSS</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-bootstrap"></i>Bootstrap</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj4" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2024</p>
+</div>
+</article>
+</div>
+<div class="portfolio-more-shell mt-12 is-expanded" id="portfolioMoreShell" style="height: auto;">
+<div class="portfolio-more-panel">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+<article class="group portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image
+                                            to visit
+                                            website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit Glombang website" class="block w-full h-full" href="https://glombang.com" rel="noopener noreferrer" target="_blank">
+<img alt="GLOMBANG - Content and Social Media Studio" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/glombang-og.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">GLOMBANG - Content and Social
+                                            Media Studio</h3>
+<p class="text-sm text-zinc-500">Brand Website / Positioning</p>
+<p class="text-sm text-zinc-400 mt-2">Website for a content and social media studio.</p>
+<p class="text-xs text-zinc-500 mt-2">Clear positioning, service sections, and bilingual copy for local businesses.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-css"></i>CSS</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-stars"></i>AOS</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj5" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2024</p>
+</div>
+</article>
+<article class="group md:mt-24 portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image
+                                            to visit
+                                            website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit Ridzuan Rosli website" class="block w-full h-full" href="https://ridzuanrosli.com" rel="noopener noreferrer" target="_blank">
+<img alt="Ridzuan Rosli Personal Portfolio" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/ridzuan-rosli.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">Ridzuan Rosli - Personal
+                                            Portfolio</h3>
+<p class="text-sm text-zinc-500">Personal Branding / Lead Generation Website
+                                        </p>
+<p class="text-sm text-zinc-400 mt-2">Portfolio for a property consultant, with services and WhatsApp contact.</p>
+<p class="text-xs text-zinc-500 mt-2">Built around buyer and seller needs, with achievements, listings, and articles.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-css"></i>CSS</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-js"></i>JavaScript</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-lightning-charge"></i>Tailwind</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj6" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">2026</p>
+</div>
+</article>
+<article class="group portfolio-item-card" data-category="live">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image
+                                            to visit
+                                            website</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="Visit SinuX website" class="block w-full h-full" href="https://sinuxhq.com" rel="noopener noreferrer" target="_blank">
+<img alt="SinuX Spray Water-Based official preview" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" fetchpriority="low" loading="lazy" src="images/sinuxhq-og-cover.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">SinuX - Spray Water-Based
+                                            (Official)</h3>
+<p class="text-sm text-zinc-500">Product Landing Page / Checkout Flow</p>
+<p class="text-sm text-zinc-400 mt-2">Product landing page with package options and an order flow.</p>
+<p class="text-xs text-zinc-500 mt-2">Uses WhatsApp lead capture, email notifications, and EasyParcel shipping integration.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-php"></i>PHP</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-filetype-html"></i>HTML</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-bootstrap"></i>Bootstrap</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-whatsapp"></i>WasapBot</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-envelope"></i>Email</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-truck"></i>EasyParcel</span>
+</div>
+<button class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" data-modal-open="proj7" type="button">
+<i class="bi bi-info-circle-fill text-sm"></i> View project details
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</button>
+</div>
+<p class="text-xs font-mono text-zinc-600">Live</p>
+</div>
+</article>
+<!-- MOCKUP CARD 1 (REAL ESTATE SPECIALIST MOCKUP) -->
+<article class="group md:mt-24 portfolio-item-card" data-category="mockup">
+<div class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.08] relative group-hover:border-[#00ff73]/40 transition">
+<div class="absolute top-4 left-4 z-20">
+<span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 uppercase">
+                                            Tawildind UI/UX Mockup
+                                        </span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end justify-between p-6 pointer-events-none">
+<span class="text-[11px] uppercase tracking-[0.16em] text-white/80">Click image to view mockup</span>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#00ff73] text-black text-base"><i class="bi bi-box-arrow-up-right"></i></span>
+</div>
+<a aria-label="View Real Estate Specialist Mockup" class="block w-full h-full" href="templates/template01/index.html" rel="noopener noreferrer" target="_blank">
+<img alt="Real Estate Specialist Landing Page Mockup" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" decoding="async" loading="lazy" src="images/estate01.webp"/>
+</a>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="text-2xl text-white font-medium mb-2">Real Estate Landing Page Concept</h3>
+<p class="text-sm text-emerald-400 font-mono">UI/UX Concept</p>
+<p class="text-sm text-zinc-400 mt-2">A real estate concept with property browsing and WhatsApp enquiry paths.</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-figma"></i>Figma</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-house"></i>Real Estate</span>
+<span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full border border-white/[0.14] bg-white/[0.03] text-zinc-300"><i class="bi bi-funnel"></i>Conversion Funnel</span>
+</div>
+<a class="mt-4 inline-flex items-center gap-2.5 text-xs font-semibold text-black transition rounded-full px-4 py-2 bg-[#00ff73] hover:bg-[#33ff8f] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_30px_rgba(0,255,115,0.28)]" href="templates/template01/index.html" rel="noopener noreferrer" target="_blank">
+<i class="bi bi-eye-fill text-sm"></i> Preview Mockup
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 text-black"><i class="bi bi-arrow-up-right text-[11px]"></i></span>
+</a>
+</div>
+<p class="text-xs font-mono text-zinc-600">2026</p>
+</div>
+</article>
+</div>
+<nav aria-label="Project pages" class="projects-pagination" data-project-pagination hidden>
+<button aria-label="Previous projects" class="projects-pagination__arrow" data-project-prev type="button"><i aria-hidden="true" class="bi bi-arrow-left"></i><span>Prev</span></button>
+<div aria-live="polite" class="projects-pagination__pages" data-project-pages></div>
+<button aria-label="Next projects" class="projects-pagination__arrow" data-project-next type="button"><span>Next</span><i aria-hidden="true" class="bi bi-arrow-right"></i></button>
+</nav>
+</div>
+<div class="portfolio-more-reveal portfolio-more-cta"><a class="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl transition hover:bg-white/[0.08]" href="contact.html">Contact details <i class="bi bi-arrow-up-right text-[#00ff73]"></i></a></div>
+</div>
+<p class="text-sm text-zinc-500 mt-8 max-w-3xl">My work spans interface design, site structure, and web development. Get in touch about a role or project.</p>
+</div>
+
+</section><section aria-labelledby="client-feedback-title" class="client-feedback-section" id="client-feedback">
+<div class="client-feedback-section__inner">
+<div class="client-feedback-section__heading">
+<div>
+<p class="client-feedback-section__eyebrow">Client feedback</p>
+<h2 class="text-3xl sm:text-4xl font-display text-white tracking-tight" id="client-feedback-title">In their words.</h2>
+</div>
+<p class="client-feedback-section__intro">Client-approved feedback and meeting photos will be added here.</p>
+</div>
+<div class="client-feedback-feature" role="note" aria-label="Client feedback content is awaiting approved material">
+<div class="client-feedback-photo-slot">
+<i aria-hidden="true" class="bi bi-image"></i>
+<span>Client meeting photo</span>
+<small>Awaiting an approved photo</small>
+</div>
+<div class="client-feedback-copy-slot">
+<i aria-hidden="true" class="bi bi-chat-quote client-feedback-quote-icon"></i>
+<p class="client-feedback-pending">Client quote will appear here once approved.</p>
+<div class="client-feedback-attribution">
+<span>Client name and role</span>
+<span>Related project</span>
+</div>
+</div>
+</div>
+</div>
+</section><section class="relative pt-20 pb-10 border-t border-white/[0.03] overflow-hidden px-6 md:px-12 xl:px-24">
+<div class="max-w-[1400px] mx-auto w-full">
+<div class="grid md:grid-cols-12 gap-8 items-end pb-12">
+<div class="md:col-span-8">
+<p class="text-[#00ff73] text-xs font-mono tracking-widest uppercase mb-3">Open to opportunities</p>
+<h2 class="text-4xl sm:text-5xl font-display text-white tracking-tight">Let's talk.</h2>
+<p class="mt-4 text-sm sm:text-base text-zinc-400 max-w-xl">For internships, job opportunities, or questions about my work.</p>
+</div>
+<div class="md:col-span-4 md:flex md:justify-end">
+<a class="inline-flex items-center gap-3 rounded-full bg-[#00ff73] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#33ff8f]" href="contact.html">Get in touch <i class="bi bi-arrow-up-right"></i></a>
+</div>
+</div>
+<footer class="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
+<a class="text-sm font-display tracking-tight text-white" href="index.html">faiz<span class="font-normal text-zinc-400">hadif</span></a>
+<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+<a class="hover:text-white transition" href="about.html">About</a>
+<a class="hover:text-white transition" href="education.html">Education</a>
+<a class="hover:text-white transition" href="projects.html">Projects</a>
+<a class="hover:text-white transition" href="contact.html">Contact</a>
+</nav>
+<span>© 2026 Faiz Hadif · Personal portfolio</span>
+</footer>
+</div>
+</section></main><div aria-hidden="true" class="fixed inset-0 bg-black/70 hidden z-50" id="backdrop"></div><section aria-hidden="true" aria-labelledby="proj1-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj1" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj1-title">Banner Kangaq Printing Order — eCommerce</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="Banner Kangaq project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/bannerkangaq-ecommerce.webp"/>
+<p class="text-sm text-zinc-400">Includes print options, dynamic pricing, and cart management.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> PHP, MySQL,
+                        Tailwind/Bootstrap utilities, JavaScript.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://bannerkangaq.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj2-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj2" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj2-title">MEDIgreen — Online Product Ordering</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="MEDIgreen project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/medigreen-ecommerce.webp"/>
+<p class="text-sm text-zinc-400">Includes a product catalog, cart, and payment-ready checkout flow.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> PHP, MySQL,
+                        Tailwind, JavaScript.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://medigreen.my" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj3-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj3" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj3-title">DH Education — Educational Website</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="DH Education project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/dheducation.webp"/>
+<p class="text-sm text-zinc-400">Uses a consistent layout and content hierarchy across pages.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML,
+                        Tailwind, JavaScript.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://thedheducation.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj4-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj4" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj4-title">Tahfiz Mahir Jaya — Corporate Website</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="Tahfiz Mahir Jaya website preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/tahfiz-mahir-jaya.webp"/>
+<p class="text-sm text-zinc-400">Highlights the institution, its programs, and contact details.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML, CSS,
+                        JavaScript, Bootstrap, Tailwind.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://tahfizmahirjaya.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj5-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj5" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj5-title">GLOMBANG - Content &amp; Social Media Studio</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="GLOMBANG website preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/glombang-og.webp"/>
+<p class="text-sm text-zinc-400">A site for a content and social media studio serving Malaysian businesses.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Highlights:</span> A clear hero, service breakdown, and conversational bilingual copy.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML, CSS,
+                        Tailwind CSS, JavaScript, AOS.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://glombang.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj6-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj6" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj6-title">Ridzuan Rosli — Personal Portfolio</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="Ridzuan Rosli personal portfolio preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/ridzuan-rosli.webp"/>
+<p class="text-sm text-zinc-400">A personal portfolio for a property consultant, focused on buyer and seller enquiries.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Details:</span>
+                        Includes achievement highlights, listings, and short articles.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML, CSS,
+                        JavaScript, Tailwind.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://ridzuanrosli.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><section aria-hidden="true" aria-labelledby="proj7-title" aria-modal="true" class="modal-shell fixed inset-0 hidden z-[60]" id="proj7" role="dialog">
+<div class="min-h-full grid place-items-center p-4">
+<div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+<div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+<h3 class="font-bold text-lg text-white" id="proj7-title">SinuX - Spray Water-Based (Official)</h3>
+<button aria-label="Close" class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition" data-modal-close="" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent="">
+<img alt="SinuX official landing page preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="images/sinuxhq-og-cover.png"/>
+<p class="text-sm text-zinc-400">A SinuX product page with package options and an order flow.</p>
+<p class="text-sm text-zinc-400">Shows product details, package options, and shipping notes, with a form for order details.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Integrations:</span>
+                        WasapBot for WhatsApp leads, email order notifications, and EasyParcel shipping.</p>
+<p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> PHP,
+                        Bootstrap, HTML.</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white" href="https://sinuxhq.com" rel="noopener noreferrer" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>Visit Website</span></a>
+<a class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white" href="contact.html">Contact me</a>
+</div>
+</div>
+</div>
+</div>
+</section><script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script><script src="assets/main.js"></script><script src="assets/portfolio.js"></script><aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--desktop">
+    <div class="portfolio-home-meta__group"><span aria-hidden="true" class="portfolio-home-meta__plus">+</span><span aria-hidden="true" class="portfolio-home-meta__rule"></span><span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span></div>
+    <div class="portfolio-home-meta__group portfolio-home-meta__group--time"><span aria-hidden="true" class="portfolio-home-meta__rule"></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time></div>
+</aside>
+<aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--mobile">
+    <span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time>
+</aside><aside aria-label="Portfolio website" class="portfolio-side-signature">faizhadif.me</aside></body></html>

@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '#works .group',
         '#education article',
         '#certificates article',
+        '#qualities .quality-card',
         '#faq details'
     ].join(',')));
 

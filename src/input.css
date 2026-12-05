@@ -1,5 +1,79 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --portfolio-page: #0e0e0e;
+  --portfolio-page-rgb: 14, 14, 14;
+  --portfolio-surface: #151515;
+  --portfolio-surface-raised: #121212;
+  --portfolio-surface-alt: #111111;
+  --portfolio-surface-soft: rgba(255, 255, 255, 0.02);
+  --portfolio-surface-hover: rgba(255, 255, 255, 0.08);
+  --portfolio-header-surface: rgba(26, 26, 26, 0.85);
+  --portfolio-input-surface: rgba(0, 0, 0, 0.3);
+  --portfolio-text-primary: #ffffff;
+  --portfolio-text-secondary: #a1a1aa;
+  --portfolio-text-muted: #71717a;
+  --portfolio-text-subtle: #52525b;
+  --portfolio-text-on-accent: #000000;
+  --portfolio-border: rgba(255, 255, 255, 0.12);
+  --portfolio-border-soft: rgba(255, 255, 255, 0.07);
+  --portfolio-border-strong: rgba(255, 255, 255, 0.18);
+  --portfolio-border-control: rgba(255, 255, 255, 0.24);
+  --portfolio-accent: #00ff73;
+  --portfolio-accent-rgb: 0, 255, 115;
+  --portfolio-accent-hover: #00d660;
+  --portfolio-accent-soft: rgba(0, 255, 115, 0.1);
+  --portfolio-focus: #00ff73;
+  --portfolio-grid-line: rgba(255, 255, 255, 0.2);
+  --portfolio-backdrop: rgba(0, 0, 0, 0.66);
+  --portfolio-ticker-surface: rgba(0, 0, 0, 0.45);
+  --portfolio-ticker-text: rgba(255, 255, 255, 0.5);
+  --portfolio-scroll-track: #0e0e0e;
+  --portfolio-scroll-thumb: #2a2a2a;
+  --portfolio-control-surface: rgba(255, 255, 255, 0.03);
+  --portfolio-control-active: rgba(255, 255, 255, 0.12);
+  --portfolio-icon-muted: #a1a1aa;
+  --portfolio-icon-active: #ffffff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --portfolio-page: #f5f6f3;
+  --portfolio-page-rgb: 245, 246, 243;
+  --portfolio-surface: #ffffff;
+  --portfolio-surface-raised: #fbfcfa;
+  --portfolio-surface-alt: #edf1ee;
+  --portfolio-surface-soft: #f3f6f3;
+  --portfolio-surface-hover: #e9eeea;
+  --portfolio-header-surface: rgba(255, 255, 255, 0.9);
+  --portfolio-input-surface: #ffffff;
+  --portfolio-text-primary: #171c18;
+  --portfolio-text-secondary: #4a554d;
+  --portfolio-text-muted: #5d685f;
+  --portfolio-text-subtle: #68736b;
+  --portfolio-text-on-accent: #ffffff;
+  --portfolio-border: #cbd4cd;
+  --portfolio-border-soft: #dce3dd;
+  --portfolio-border-strong: #aeb9b1;
+  --portfolio-border-control: #87948b;
+  --portfolio-accent: #087244;
+  --portfolio-accent-rgb: 8, 114, 68;
+  --portfolio-accent-hover: #065c37;
+  --portfolio-accent-soft: rgba(8, 114, 68, 0.1);
+  --portfolio-focus: #087244;
+  --portfolio-grid-line: rgba(28, 52, 36, 0.08);
+  --portfolio-backdrop: rgba(22, 31, 25, 0.42);
+  --portfolio-ticker-surface: #edf1ee;
+  --portfolio-ticker-text: #5d685f;
+  --portfolio-scroll-track: #edf1ee;
+  --portfolio-scroll-thumb: #aeb9b1;
+  --portfolio-control-surface: #edf1ee;
+  --portfolio-control-active: #ffffff;
+  --portfolio-icon-muted: #627067;
+  --portfolio-icon-active: #087244;
+}
+
 @theme {
   --color-neon: #00ff73;
   --color-neon-hover: #00d660;
@@ -13,7 +87,14 @@
 
 @layer base {
   body {
-    @apply bg-[#0e0e0e] text-zinc-400 font-sans antialiased overflow-x-hidden selection:bg-neon/30 selection:text-white;
+    @apply text-zinc-400 font-sans antialiased overflow-x-hidden;
+    background-color: var(--portfolio-page);
+    color: var(--portfolio-text-secondary);
+  }
+
+  ::selection {
+    background: var(--portfolio-accent-soft);
+    color: var(--portfolio-text-primary);
   }
   
   /* Scrollbar override */
@@ -21,22 +102,22 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0e0e0e;
+    background: var(--portfolio-scroll-track);
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a2a2a;
+    background: var(--portfolio-scroll-thumb);
     border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #444;
+    background: var(--portfolio-text-muted);
   }
 }
 
 @layer utilities {
   .glass-header {
-    background: rgba(26, 26, 26, 0.85);
+    background: var(--portfolio-header-surface);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--portfolio-border-soft);
   }
 }
