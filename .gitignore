@@ -1,6 +1,12 @@
 # Dependencies
 node_modules/
 
+# Local source material; never include in the public Pages root
+/backups/
+/references/
+/images/*
+!/images/faizhadif.ico
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

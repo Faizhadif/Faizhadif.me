@@ -93,6 +93,15 @@ document.addEventListener('DOMContentLoaded', () => {
         trigger.addEventListener('click', () => {
             const modal = document.getElementById(trigger.getAttribute('data-modal-open'));
             if (!modal) return;
+            if (trigger.dataset.clientImage) {
+                const image = modal.querySelector('[data-client-lightbox-image]');
+                const caption = trigger.dataset.clientCaption || trigger.querySelector('img')?.alt || 'Client image';
+                if (image) {
+                    image.src = trigger.dataset.clientImage;
+                    image.alt = trigger.querySelector('img')?.alt || caption;
+                }
+                modal.querySelectorAll('[data-client-lightbox-caption]').forEach((node) => { node.textContent = caption; });
+            }
             if (activeModal) closeModal();
             activeModal = modal;
             lastModalTrigger = trigger;
