@@ -1477,6 +1477,11 @@ html {
 }
 
 .projects-pagination {
+    --projects-pagination-surface: #f4f4f1;
+    --projects-pagination-border: rgba(24, 24, 27, 0.14);
+    --projects-pagination-text: #242424;
+    --projects-pagination-hover: rgba(24, 24, 27, 0.08);
+    --projects-pagination-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
     position: fixed;
     z-index: 46;
     left: 50%;
@@ -1485,17 +1490,25 @@ html {
     align-items: center;
     gap: 0.35rem;
     padding: 0.4rem;
-    border: 1px solid var(--portfolio-border);
+    border: 1px solid var(--projects-pagination-border);
     border-radius: 999px;
-    background: var(--portfolio-header-surface);
-    color: var(--portfolio-text-secondary);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    background: var(--projects-pagination-surface);
+    color: var(--projects-pagination-text);
+    box-shadow: var(--projects-pagination-shadow);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     opacity: 0;
     pointer-events: none;
     transform: translate(-50%, 10px);
     transition: opacity 200ms ease, transform 200ms ease;
+}
+
+:root[data-theme="light"] .projects-pagination {
+    --projects-pagination-surface: #171717;
+    --projects-pagination-border: rgba(255, 255, 255, 0.14);
+    --projects-pagination-text: #f4f4f5;
+    --projects-pagination-hover: rgba(255, 255, 255, 0.12);
+    --projects-pagination-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
 }
 
 .projects-pagination[hidden] { display: none; }
@@ -1512,7 +1525,7 @@ html {
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: var(--portfolio-text-secondary);
+    color: var(--projects-pagination-text);
     font: inherit;
     font-size: 0.78rem;
     cursor: pointer;
@@ -1521,7 +1534,7 @@ html {
 .projects-pagination__arrow:disabled { opacity: 0.4; cursor: not-allowed; }
 .projects-pagination__page[aria-current="true"] { background: var(--portfolio-accent); color: var(--portfolio-text-on-accent); font-weight: 700; }
 .projects-pagination__arrow:not(:disabled):hover,
-.projects-pagination__page:not([aria-current="true"]):hover { background: var(--portfolio-surface-hover); color: var(--portfolio-text-primary); }
+.projects-pagination__page:not([aria-current="true"]):hover { background: var(--projects-pagination-hover); color: var(--projects-pagination-text); }
 .projects-pagination :focus-visible { outline: 2px solid var(--portfolio-focus); outline-offset: 2px; }
 
 @media (max-width: 767px) {

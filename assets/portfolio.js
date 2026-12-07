@@ -149,6 +149,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeProjectFilter = 'all';
     let activeProjectPage = 1;
     const projectsPerPage = 4;
+    const scrollToProjectGrid = () => {
+        document.querySelector('#projectGrid')?.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+        });
+    };
 
     const renderProjectPage = () => {
         const matchingCards = projectCards.filter((card) => activeProjectFilter === 'all' || card.dataset.category === activeProjectFilter);
@@ -173,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.addEventListener('click', () => {
                 activeProjectPage = page;
                 renderProjectPage();
-                document.querySelector('#projectGrid')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+                scrollToProjectGrid();
             });
             projectPages.append(button);
         }
@@ -181,8 +187,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (projectNext) projectNext.disabled = activeProjectPage === pageCount;
     };
 
-    projectPrev?.addEventListener('click', () => { activeProjectPage -= 1; renderProjectPage(); });
-    projectNext?.addEventListener('click', () => { activeProjectPage += 1; renderProjectPage(); });
+    projectPrev?.addEventListener('click', () => {
+        activeProjectPage -= 1;
+        renderProjectPage();
+        scrollToProjectGrid();
+    });
+    projectNext?.addEventListener('click', () => {
+        activeProjectPage += 1;
+        renderProjectPage();
+        scrollToProjectGrid();
+    });
     filterButtons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.getAttribute('data-portfolio-filter') === 'all'));
         button.addEventListener('click', () => {
