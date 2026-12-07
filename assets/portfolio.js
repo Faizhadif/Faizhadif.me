@@ -149,8 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeProjectFilter = 'all';
     let activeProjectPage = 1;
     const projectsPerPage = 4;
-    const scrollToProjectGrid = () => {
-        document.querySelector('#projectGrid')?.scrollIntoView({
+    const scrollToProjectsSection = () => {
+        document.querySelector('#projects')?.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
             block: 'start'
         });
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.addEventListener('click', () => {
                 activeProjectPage = page;
                 renderProjectPage();
-                scrollToProjectGrid();
+                scrollToProjectsSection();
             });
             projectPages.append(button);
         }
@@ -190,12 +190,12 @@ document.addEventListener('DOMContentLoaded', () => {
     projectPrev?.addEventListener('click', () => {
         activeProjectPage -= 1;
         renderProjectPage();
-        scrollToProjectGrid();
+        scrollToProjectsSection();
     });
     projectNext?.addEventListener('click', () => {
         activeProjectPage += 1;
         renderProjectPage();
-        scrollToProjectGrid();
+        scrollToProjectsSection();
     });
     filterButtons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.getAttribute('data-portfolio-filter') === 'all'));
