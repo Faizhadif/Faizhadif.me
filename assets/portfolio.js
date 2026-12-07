@@ -150,7 +150,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeProjectPage = 1;
     const projectsPerPage = 4;
     const scrollToProjectsSection = () => {
-        document.querySelector('#projects')?.scrollIntoView({
+        const projectsSection = document.querySelector('#projects');
+        if (!projectsSection) return;
+
+        if (window.lenis) {
+            window.lenis.reset();
+            window.lenis.scrollTo(projectsSection, {
+                duration: 0.8,
+                lock: true
+            });
+            return;
+        }
+
+        projectsSection.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
             block: 'start'
         });
