@@ -4,9 +4,6 @@ node_modules/
 # Local source material; never include in the public Pages root
 /backups/
 /references/
-/images/*
-!/images/faizhadif.ico
-!/images/og-cover.webp
 
 # Logs
 npm-debug.log*
