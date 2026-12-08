@@ -6,6 +6,7 @@ node_modules/
 /references/
 /images/*
 !/images/faizhadif.ico
+!/images/og-cover.webp
 
 # Logs
 npm-debug.log*
