@@ -1,5 +1,36 @@
-@view-transition {
-    navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+#client-messages-title { scroll-margin-top: 7rem; }
+.print-demo {
+    min-width: 0;
+    padding: .9rem;
+    border: 1px solid var(--portfolio-border-control);
+    border-radius: .875rem;
+    font-size: .9rem;
+}
+.print-demo legend { padding-inline: .35rem; font-weight: 600; }
+.print-demo p { color: var(--portfolio-text-muted); }
+.print-demo div { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: .9rem; }
+.print-demo label { flex: 1 1 7.5rem; min-width: 0; }
+.print-demo :is(input, select) {
+    display: block;
+    background: var(--portfolio-surface);
+    width: 100%;
+    margin-top: .35rem;
+    padding: .55rem;
+    min-height: 44px;
+    border-radius: .5rem;
+    border: 1px solid color-mix(in srgb, var(--portfolio-text-primary) 48%, transparent);
+    font-size: 1rem;
+}
+.print-demo output { color: var(--portfolio-accent); font-weight: 600; }
+.print-demo :is(input, select):focus-visible {
+    outline: 2px solid var(--portfolio-focus);
+    outline-offset: 2px;
 }
 
 html {
@@ -1476,15 +1507,19 @@ html {
     writing-mode: vertical-rl;
 }
 
+/* Avoid creating a scroll container between the sticky pill and the viewport. */
+body.projects-page { overflow-x: clip; }
 .projects-pagination {
     --projects-pagination-surface: #f4f4f1;
     --projects-pagination-border: rgba(24, 24, 27, 0.14);
     --projects-pagination-text: #242424;
     --projects-pagination-hover: rgba(24, 24, 27, 0.08);
     --projects-pagination-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-    position: fixed;
+    /* The last row of .project-results is the pill's resting position. */
+    position: sticky;
     z-index: 46;
-    left: 50%;
+    width: max-content;
+    margin: 2rem auto 0;
     bottom: max(1.25rem, env(safe-area-inset-bottom));
     display: flex;
     align-items: center;
@@ -1497,10 +1532,7 @@ html {
     box-shadow: var(--projects-pagination-shadow);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, 10px);
-    transition: opacity 200ms ease, transform 200ms ease;
+    overflow: clip;
 }
 
 :root[data-theme="light"] .projects-pagination {
@@ -1512,7 +1544,7 @@ html {
 }
 
 .projects-pagination[hidden] { display: none; }
-.projects-pagination.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.project-results .portfolio-item-card :is(a,button) { scroll-margin-bottom: 6rem; }
 .projects-pagination__pages { display: flex; align-items: center; gap: 0.2rem; }
 .projects-pagination__arrow,
 .projects-pagination__page {
@@ -1538,7 +1570,7 @@ html {
 .projects-pagination :focus-visible { outline: 2px solid var(--portfolio-focus); outline-offset: 2px; }
 
 @media (max-width: 767px) {
-    .projects-pagination { bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 4rem)); }
+    .projects-pagination { bottom: calc(1rem + env(safe-area-inset-bottom)); }
     .projects-pagination__arrow { min-width: 2.2rem; padding-inline: 0.5rem; }
 
     .portfolio-side-signature {
@@ -1549,7 +1581,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .projects-pagination { transition: none; }
     .client-feedback-image-button img { transition: none; }
     .portfolio-header-cta,
     .portfolio-header-cta:hover {

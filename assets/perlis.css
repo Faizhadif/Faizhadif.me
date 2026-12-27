@@ -1,0 +1,10 @@
+/* Hallmark · theme: custom (existing Emerald portfolio) · shape: component · signature: Perlis pixel landscape at local time */
+/* Fade the sky and grass into the surrounding page in both themes. */
+#perlis:not([hidden]) { display: block; }
+#perlis {
+    width: 100%;
+    height: clamp(15rem, 27vw, 32rem);
+    image-rendering: pixelated;
+    mask-image: linear-gradient(transparent, black 28%, black 89%, transparent);
+}
+#perlis.compact { height: clamp(11rem, 18vw, 22rem); }

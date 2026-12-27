@@ -71,12 +71,15 @@ document.addEventListener('DOMContentLoaded', () => {
     menu?.querySelectorAll('[data-mobile-link]').forEach((link) => link.addEventListener('click', closeMenu));
 
     const backdrop = document.getElementById('backdrop');
+    const pageContent = document.querySelectorAll('body > header, body > main');
     let activeModal = null;
     let lastModalTrigger = null;
 
     const closeModal = () => {
         if (!activeModal) return;
         const closingModal = activeModal;
+        pageContent.forEach(element => { element.inert = false; });
+        lastModalTrigger?.focus({preventScroll: true});
         closingModal.classList.remove('is-open');
         closingModal.setAttribute('aria-hidden', 'true');
         backdrop?.classList.add('hidden');
@@ -84,8 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('overflow-hidden');
         document.dispatchEvent(new Event('modal:close'));
         activeModal = null;
-        window.setTimeout(() => closingModal.classList.add('hidden'), 180);
-        lastModalTrigger?.focus();
+        window.setTimeout(() => {
+            if (activeModal !== closingModal) closingModal.classList.add('hidden');
+        }, 180);
         lastModalTrigger = null;
     };
 
@@ -113,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => modal.classList.add('is-open'));
             document.dispatchEvent(new Event('modal:open'));
             modal.querySelector('[data-modal-close]')?.focus();
+            pageContent.forEach(element => { element.inert = true; });
         });
     });
     document.querySelectorAll('[data-modal-close]').forEach((button) => button.addEventListener('click', closeModal));
@@ -127,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.key !== 'Tab' || !activeModal) return;
         const focusable = Array.from(activeModal.querySelectorAll(
             'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )).filter((element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true');
+        )).filter((element) => element.getClientRects().length && element.getAttribute('aria-hidden') !== 'true');
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -228,20 +233,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     if (projectPagination) {
-        if ('IntersectionObserver' in window && projectCards.length) {
-            const visibleProjectCards = new Set();
-            const paginationObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting && !entry.target.hidden) visibleProjectCards.add(entry.target);
-                    else visibleProjectCards.delete(entry.target);
-                });
-                projectPagination.classList.toggle('is-visible', visibleProjectCards.size > 0 && !projectPagination.hidden);
-            }, { threshold: 0.01 });
-            projectCards.forEach((card) => paginationObserver.observe(card));
-        } else {
-            projectPagination.classList.add('is-visible');
-        }
         renderProjectPage();
+        const results = projectPagination.closest('.project-results');
+        if (results) setupPaginationDock(results, projectPagination);
+    }
+
+    function setupPaginationDock(results, pill) {
+        const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+        const range = 48;
+        let boundary, docked, spring;
+        let lastLift = 0;
+
+        function update(animate) {
+            if (pill.hidden || !motion.matches) return;
+            // Measure the grid, never the moving glass. CSS sticky handles all positioning.
+            const distance = results.getBoundingClientRect().bottom - boundary;
+            // Round the corner between a fixed viewport position and normal page movement.
+            const lift = Math.max(0, range - Math.abs(distance)) ** 2 / (4 * range);
+            if (lift !== lastLift) {
+                pill.style.setProperty('--dock-lift', -lift + 'px');
+                lastLift = lift;
+            }
+            // A small dead band prevents a second bounce from subpixel scroll jitter.
+            const next = distance < (docked ? 2 : -2);
+            if (next === docked) return;
+            pill.classList.toggle('is-docked', next);
+            spring?.cancel();
+            if (animate && docked !== undefined && Math.abs(distance) < 120 && pill.animate) {
+                const direction = next ? 1 : -1;
+                spring = pill.animate([
+                    { transform: 'none' },
+                    { transform: `translateY(${direction * 4}px) scale(1.044, .91)`, offset: .22 },
+                    { transform: `translateY(${direction * -2}px) scale(.983, 1.055)`, offset: .5 },
+                    { transform: 'scale(1.008, .985)', offset: .76 },
+                    { transform: 'none' }
+                ], { duration: 470, easing: 'ease-in-out' });
+            }
+            docked = next;
+        }
+
+        function measure() {
+            spring?.cancel();
+            boundary = document.documentElement.clientHeight - parseFloat(getComputedStyle(pill).bottom);
+            update(false);
+        }
+        window.addEventListener('scroll', () => update(true), { passive: true });
+        window.addEventListener('resize', measure);
+        motion.addEventListener('change', measure);
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(measure);
+            observer.observe(results);
+            observer.observe(pill);
+        }
+        measure();
     }
 
     const contactForm = document.querySelector('[data-contact-form]');
