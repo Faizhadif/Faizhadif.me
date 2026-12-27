@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Faiz Hadif | B Original &amp; B Refined</title>
+<link rel="stylesheet" href="compare.css">
+</head>
+<body><main>
+<header>
+<small>FAIZ HADIF &nbsp; / &nbsp; PROJECT SHOWCASE</small>
+<h1>B Original &amp; B Refined</h1>
+<p>Pilih kad untuk buka projek yang sama dalam hero desktop. Pada skrin kecil, tekan kad untuk lihat gambar penuh.</p>
+<a class="start" href="index.html?v=refined">Cuba B Refined &nbsp; &#8599;</a>
+</header>
+<div class="labels"><span>B Original</span><span>B Refined</span></div>
+<section aria-label="MEDIgreen">
+<a href="index.html?v=original&amp;project=proj2"><span>B Original</span><img width="366" height="212" src="proj2-original.png" alt="MEDIgreen / B Original"></a>
+<a href="index.html?v=refined&amp;project=proj2"><span>B Refined</span><img width="366" height="212" src="proj2-refined.png" alt="MEDIgreen / B Refined"></a>
+</section>
+<section aria-label="Banner Kangaq">
+<a href="index.html?v=original&amp;project=proj1"><span>B Original</span><img width="366" height="212" src="proj1-original.png" alt="Banner Kangaq / B Original"></a>
+<a href="index.html?v=refined&amp;project=proj1"><span>B Refined</span><img width="366" height="212" src="proj1-refined.png" alt="Banner Kangaq / B Refined"></a>
+</section>
+<section aria-label="C-NuX">
+<a href="index.html?v=original&amp;project=proj7"><span>B Original</span><img width="366" height="212" src="proj7-original.png" alt="C-NuX / B Original"></a>
+<a href="index.html?v=refined&amp;project=proj7"><span>B Refined</span><img width="366" height="212" src="proj7-refined.png" alt="C-NuX / B Refined"></a>
+</section>
+<section aria-label="GLOMBANG">
+<a href="index.html?v=original&amp;project=proj5"><span>B Original</span><img width="366" height="212" src="proj5-original.png" alt="GLOMBANG / B Original"></a>
+<a href="index.html?v=refined&amp;project=proj5"><span>B Refined</span><img width="366" height="212" src="proj5-refined.png" alt="GLOMBANG / B Refined"></a>
+</section>
+<section aria-label="DH Education">
+<a href="index.html?v=original&amp;project=proj3"><span>B Original</span><img width="366" height="212" src="proj3-original.png" alt="DH Education / B Original"></a>
+<a href="index.html?v=refined&amp;project=proj3"><span>B Refined</span><img width="366" height="212" src="proj3-refined.png" alt="DH Education / B Refined"></a>
+</section>
+</main>
+<script>
+const desktop = matchMedia('(min-width:1024px)');
+document.querySelectorAll('section a').forEach(link => {
+    const demo = link.href;
+    const update = () => link.href = desktop.matches ? demo : link.querySelector('img').src;
+    desktop.addEventListener('change', update);
+    update();
+});
+</script>
+</body></html>

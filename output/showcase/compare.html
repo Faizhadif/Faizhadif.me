@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Faiz Hadif · Project Showcase</title>
+  <style>
+    @view-transition { navigation:auto }
+    * { box-sizing:border-box }
+    body { margin:0; color:#f2f9f6; background:radial-gradient(ellipse at 70% 0,#11342b,transparent 62%),#0b100f; font:16px/1.5 system-ui,sans-serif; min-height:100vh }
+    main { width:min(1165px,93vw); margin:auto; padding-block:clamp(2rem,10vh,7rem) 3rem }
+    header { border-bottom:1px solid #ffffff29; padding-bottom:2rem; margin-bottom:2.25rem }
+    header small { color:#6bfaae; font:600 12px monospace; letter-spacing:.13em }
+    h1 { font-size:clamp(2.25rem,5vw,4rem); letter-spacing:-.055em; margin:.7rem 0; line-height:1.1 }
+    p { color:#b2c3bd; margin:0 }
+    section { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px }
+    h2 { margin:0 0 1rem; font-size:1.35rem; letter-spacing:-.03em }
+    a { text-decoration:none; color:inherit; border-radius:12px }
+    a:focus-visible { outline:2px solid #6bfaae; outline-offset:5px }
+    figure { margin:0; display:grid; align-items:center; aspect-ratio:366/212 }
+    img { display:block; width:100%; border-radius:6%/11% }
+    section p { margin:1.25rem 0; font-size:.95rem }
+    span { color:#6bfaae; font-size:.9rem; font-weight:600 }
+    a:hover span { text-decoration:underline; text-underline-offset:4px }
+    @media (max-width:1023px) {
+      main { width:min(88vw,440px) }
+      section { grid-template-columns:1fr; gap:3rem }
+      span { display:none }
+      section p { margin:.75rem 0 0 }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <small>FAIZ HADIF / HOMEPAGE</small>
+    <h1>Project Showcase</h1>
+    <p>Tiga susunan untuk kad di bawah orbit. Buka pada desktop selebar 1024px atau lebih untuk cuba setiap versi.</p>
+  </header>
+  <section aria-label="Pilihan reka bentuk">
+    <a href="index.html?v=a">
+      <h2>A · Split</h2>
+      <figure><img src="a.png" alt="Screenshot MEDIgreen bersebelahan nama projek dan teknologi"></figure>
+      <p>Pengunjung boleh nampak hasil kerja dan teknologi yang digunakan sekali imbas.</p>
+      <span>Cuba A dalam homepage ↗</span>
+    </a>
+    <a href="index.html?v=b">
+      <h2>B · Cover</h2>
+      <figure><img src="b.png" alt="Screenshot MEDIgreen memenuhi latar kad"></figure>
+      <p>Screenshot memenuhi kad. Warna dan gaya setiap projek lebih menonjol.</p>
+      <span>Cuba B dalam homepage ↗</span>
+    </a>
+    <a href="index.html?v=c">
+      <h2>C · Gallery</h2>
+      <figure><img src="c.png" alt="Lima thumbnail dengan MEDIgreen dipilih"></figure>
+      <p>Pengunjung boleh pilih mana-mana projek terus daripada lima thumbnail.</p>
+      <span>Cuba C dalam homepage ↗</span>
+    </a>
+  </section>
+</main>
+<script>
+  const desktop = matchMedia('(min-width:1024px)');
+  document.querySelectorAll('section a').forEach(link => {
+    const preview = link.href;
+    const sync = () => link.href = desktop.matches ? preview : link.querySelector('img').src;
+    desktop.addEventListener('change', sync);
+    sync();
+  });
+</script>
+</body>
+</html>

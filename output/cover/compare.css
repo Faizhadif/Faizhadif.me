@@ -1,0 +1,40 @@
+@view-transition { navigation:auto }
+* { box-sizing:border-box }
+body {
+  margin:0;
+  color:#f6fffb;
+  background:radial-gradient(ellipse 70% 650px at 80% 0,#14372d,transparent),#0b100f;
+  font:15px/1.5 system-ui,sans-serif;
+}
+main { margin:0 auto; width:min(764px,92vw); padding:56px 0 80px }
+header { position:relative; padding-bottom:1.5rem }
+small { color:#72ffc2; font:600 11px monospace; letter-spacing:.12em }
+h1 { margin:12px 0; font-size:clamp(1.85rem,5vw,2.7rem); line-height:1.15; letter-spacing:-.05em }
+p { color:#bbcac5; margin:0; max-width:55ch }
+a { color:inherit; text-decoration:none }
+.start {
+  position:absolute; right:0; top:44px; padding:11px 18px; border-radius:30px;
+  background:#64ffa9; color:#052216; font-weight:650; font-size:14px;
+}
+.labels, section { display:grid; grid-template-columns:1fr 1fr; gap:32px }
+.labels {
+  position:sticky; top:0; z-index:1; padding:14px 0; border-block:1px solid #ffffff19;
+  background:#0b100ff2; backdrop-filter:blur(12px);
+}
+span { font-weight:600; color:#dbe4df }
+.labels span:last-child, section a:last-child span { color:#72ffc2 }
+section { margin-top:25px }
+section a { border-radius:23px }
+section a span { display:none }
+img { display:block; width:100%; height:auto; border-radius:6% / 11% }
+a:hover, a:focus-visible { outline:2px solid #72ffc2; outline-offset:4px }
+@media (max-width:1023px) {
+  .start { display:none }
+}
+@media (max-width:740px) {
+  main { width:min(366px,90vw); padding-top:32px }
+  .labels { display:none }
+  section { grid-template-columns:1fr; gap:14px; border-top:1px solid #ffffff30; padding-top:16px; margin-top:12px }
+  section a span { display:block; margin-bottom:8px }
+  section a { margin-bottom:10px }
+}
