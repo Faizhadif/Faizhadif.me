@@ -1,6 +1,6 @@
 (() => {
     const card = document.querySelector('.showcase');
-    const projects = Array.from(document.querySelectorAll('template[data-project]'));
+    const projects = Array.from(document.querySelectorAll('template[data-project]:not([data-grid-only])'));
     if (!card || !projects.length) return;
 
     const desktop = matchMedia('(min-width: 1024px)');
@@ -37,7 +37,7 @@
     function show(next, manual = false) {
         index = (next + projects.length) % projects.length;
         const slide = projects[index];
-        const { project, name, kind, tech, color } = slide.dataset;
+        const { project, name, kind, color } = slide.dataset;
         const image = new Image();
         image.alt = '';
         image.className = 'sw-image';
@@ -58,10 +58,7 @@
         card.style.setProperty('--brand', color);
         find('.sw-count').textContent = pad(index + 1) + ' / ' + pad(projects.length);
         find('h2').textContent = name;
-        const detail = document.createElement('span');
-        detail.className = 'sw-tech';
-        detail.textContent = ' · ' + tech;
-        find('.sw-kind').replaceChildren(kind, detail);
+        find('.sw-kind').textContent = kind;
         view.setAttribute('aria-label', 'View project: ' + name);
         if (manual) find('.sw-status').textContent = name + ', ' + (index + 1) + ' of ' + projects.length;
 
@@ -73,13 +70,25 @@
     }
 
     // Fill the shared dialog before portfolio.js opens it and moves focus.
-    view.addEventListener('click', () => {
-        const slide = projects[index];
+    function populate(slide) {
+        modal.dataset.project = slide.dataset.project;
         modal.querySelector('#featured-title').textContent = slide.dataset.title;
         modal.querySelector('#featured-website').href = slide.dataset.url;
         modal.querySelector('#featured-details').replaceChildren(slide.content.cloneNode(true));
         modal.querySelector('.modal-body').scrollTop = 0;
-    }, {capture: true});
+    }
+    view.addEventListener('click', () => populate(projects[index]), {capture: true});
+    document.querySelectorAll('[data-work]').forEach(link => {
+        const project = document.querySelector('template[data-project="' + link.dataset.work + '"]');
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                event.stopImmediatePropagation();
+                return;
+            }
+            event.preventDefault();
+            populate(project);
+        }, {capture: true});
+    });
 
     find('.sw-prev').addEventListener('click', () => show(index - 1, true));
     find('.sw-next').addEventListener('click', () => show(index + 1, true));

@@ -15,12 +15,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <script src="assets/theme-init.js"></script>
     <link href="assets/tailwind.css" rel="stylesheet" />
-    <link href="assets/portfolio.css" rel="stylesheet" />
-<link href="assets/emerald.css" rel="stylesheet" />
+    <link href="assets/portfolio.css?v=20261227-3" rel="stylesheet" />
+    <link href="assets/emerald.css?v=20261227-3" rel="stylesheet" />
+    <script defer src="assets/print-demo.js"></script>
     <script defer src="assets/emerald.js"></script>
+    <link rel="stylesheet" href="assets/perlis.css?v=4" />
+    <script defer src="assets/perlis.js?v=4"></script>
 </head>
 
-<body>
+<body class="projects-page">
     <div aria-hidden="true" id="top"></div>
     <div class="fixed inset-0 pointer-events-none z-[1] select-none opacity-[0.03] portfolio-grid-overlay"
         style="background-image: linear-gradient(var(--portfolio-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--portfolio-grid-line) 1px, transparent 1px); background-size: 100px 100px; mask-image: radial-gradient(circle at center, black, transparent 80%); -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);">
@@ -141,6 +144,7 @@
                         </button>
                     </div>
                 </div>
+                <div class="project-results">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16" id="projectGrid">
                     <article class="group portfolio-item-card" data-category="live">
                         <div
@@ -367,9 +371,7 @@
                         </div>
                     </article>
                 </div>
-                <div class="portfolio-more-shell mt-12 is-expanded" id="portfolioMoreShell" style="height: auto;">
-                    <div class="portfolio-more-panel">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16" id="portfolioMoreShell">
                             <article class="group portfolio-item-card" data-category="live">
                                 <div
                                     class="w-full aspect-[19/9] rounded-[16px] overflow-hidden mb-6 bg-zinc-900 border border-white/[0.05] relative">
@@ -696,20 +698,19 @@
                                 </div>
                             </article>
                         </div>
-                        <nav aria-label="Project pages" class="projects-pagination" data-project-pagination hidden>
-                            <button aria-label="Previous projects" class="projects-pagination__arrow" data-project-prev
-                                type="button"><i aria-hidden="true"
-                                    class="bi bi-arrow-left"></i><span>Prev</span></button>
-                            <div aria-live="polite" class="projects-pagination__pages" data-project-pages></div>
-                            <button aria-label="Next projects" class="projects-pagination__arrow" data-project-next
-                                type="button"><span>Next</span><i aria-hidden="true"
-                                    class="bi bi-arrow-right"></i></button>
-                        </nav>
-                    </div>
-                    <div class="portfolio-more-reveal portfolio-more-cta"><a
-                            class="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl transition hover:bg-white/[0.08]"
-                            href="contact.html">Contact details <i class="bi bi-arrow-up-right text-[#00ff73]"></i></a>
-                    </div>
+                    <nav aria-label="Project pages" class="projects-pagination" data-project-pagination hidden>
+                        <button aria-label="Previous projects" class="projects-pagination__arrow" data-project-prev
+                            type="button"><i aria-hidden="true"
+                                class="bi bi-arrow-left"></i><span>Prev</span></button>
+                        <div aria-live="polite" class="projects-pagination__pages" data-project-pages></div>
+                        <button aria-label="Next projects" class="projects-pagination__arrow" data-project-next
+                            type="button"><span>Next</span><i aria-hidden="true"
+                                class="bi bi-arrow-right"></i></button>
+                    </nav>
+                </div>
+                <div class="portfolio-more-reveal mt-6">
+                    <a class="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl transition hover:bg-white/[0.08]"
+                        href="contact.html">Contact details <i class="bi bi-arrow-up-right text-[#00ff73]"></i></a>
                 </div>
                 <p class="text-sm text-zinc-500 mt-8 max-w-3xl">My work spans interface design, site structure, and web
                     development. Get in touch about a role or project.</p>
@@ -729,7 +730,7 @@
                 </div>
                 <div class="client-feedback-gallery-group" aria-labelledby="client-meetings-title">
                     <div class="client-feedback-gallery-heading">
-                        <h3 id="client-meetings-title">Meetings and collaboration</h3><span>11 photos</span>
+                        <h3 id="client-meetings-title">Meetings and collaboration</h3><span>12 photos</span>
                     </div>
                     <div class="client-feedback-photo-grid">
                         <figure class="client-feedback-item"><button aria-label="View C-Nux client meeting photo"
@@ -738,7 +739,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Faiz meeting with a client and colleagues at a cafe" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-cnux.webp" /></button>
+                                    width="1080" height="810" src="assets/images/client-gallery/meetings/client-cnux.webp" /></button>
                             <figcaption>C-Nux · Client meeting</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View C-Nux project discussion photo"
@@ -747,7 +748,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Faiz and a client reviewing a project together at a cafe" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-cnux-2.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-cnux-2.webp" /></button>
                             <figcaption>C-Nux · Project discussion</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View KBK project review photo"
@@ -756,7 +757,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Client reviewing printed project documents at a desk" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-kbk.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-kbk.webp" /></button>
                             <figcaption>KBK · Project review</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View Bannerka project proposal photo"
@@ -765,7 +766,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Printed Company Operations System proposal prepared for Bannerka"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-kbk-2.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-kbk-2.webp" /></button>
                             <figcaption>Bannerka · Project proposal</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View KBK planning session photo"
@@ -774,7 +775,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="A client presenting a project plan beside workshop boards" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-kbk-3.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-kbk-3.webp" /></button>
                             <figcaption>KBK · Planning session</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View Medigreen project meeting photo"
@@ -783,7 +784,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Client and Faiz discussing work beside a laptop" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-medigreen.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-medigreen.webp" /></button>
                             <figcaption>MEDIgreen · Project meeting</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View MEDIgreen team photo"
@@ -791,7 +792,7 @@
                                 data-client-image="assets/images/client-gallery/meetings/client-medigreen-2.webp"
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Faiz and a client taking a photo together" decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-medigreen-2.webp" /></button>
+                                    width="1923" height="2560" src="assets/images/client-gallery/meetings/client-medigreen-2.webp" /></button>
                             <figcaption>MEDIgreen · Team photo</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View RenoPlus client meeting photo"
@@ -800,7 +801,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="RenoPlus client team meeting around a cafe table" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-renoplus.webp" /></button>
+                                    width="2560" height="1920" src="assets/images/client-gallery/meetings/client-renoplus.webp" /></button>
                             <figcaption>RenoPlus · Client meeting</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View RenoPlus team photo"
@@ -809,7 +810,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Faiz and RenoPlus team members posing together outdoors after a meeting"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-renoplus-2.webp" /></button>
+                                    width="2560" height="1923" src="assets/images/client-gallery/meetings/client-renoplus-2.webp" /></button>
                             <figcaption>RenoPlus · Team photo</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View student collaboration photo"
@@ -818,7 +819,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Students collaborating around laptops during a work session" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-student.webp" /></button>
+                                    width="1920" height="2560" src="assets/images/client-gallery/meetings/client-student.webp" /></button>
                             <figcaption>Student collaboration</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View Vigor project meeting photo"
@@ -827,7 +828,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Client posing with Faiz after a project meeting" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/client-vigor.webp" /></button>
+                                    width="1728" height="2304" src="assets/images/client-gallery/meetings/client-vigor.webp" /></button>
                             <figcaption>Vigor · Project meeting</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View FHAM Digital workspace photo"
@@ -837,7 +838,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Laptop displaying FHAM Digital design work at a desk" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/meetings/workspace.webp" /></button>
+                                    width="1440" height="2560" src="assets/images/client-gallery/meetings/workspace.webp" /></button>
                             <figcaption>Behind the scenes · FHAM Digital</figcaption>
                         </figure>
                     </div>
@@ -855,7 +856,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="WhatsApp conversation about orders through the Banner Kangaq website"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/messages/IMG_20261205_202823.webp" /></button>
+                                    width="1277" height="1113" src="assets/images/client-gallery/messages/IMG_20261205_202823.webp" /></button>
                             <figcaption>Banner Kangaq · Website orders</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View SinuX client feedback"
@@ -865,7 +866,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="SinuX client thanking Faiz for explaining IT topics clearly" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-15-59-187_com.whatsapp.webp" /></button>
+                                    width="1275" height="730" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-15-59-187_com.whatsapp.webp" /></button>
                             <figcaption>SinuX · Client feedback</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View Ariff website feedback"
@@ -875,7 +876,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Ariff sharing a positive reaction to website work" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-18-11-373_com.whatsapp.webp" /></button>
+                                    width="1279" height="922" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-18-11-373_com.whatsapp.webp" /></button>
                             <figcaption>Ariff · Website feedback</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View Cik Jai SinuX feedback"
@@ -885,7 +886,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Cik Jai responding positively to the SinuX website redesign" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-19-21-059_com.whatsapp-edit.webp" /></button>
+                                    width="1280" height="2023" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-19-21-059_com.whatsapp-edit.webp" /></button>
                             <figcaption>SinuX · Design collaboration</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View SinuX client follow-up"
@@ -894,7 +895,7 @@
                                 data-client-image="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-20-58-662_com.whatsapp.webp"
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="SinuX client discussing future website work" decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-20-58-662_com.whatsapp.webp" /></button>
+                                    width="1278" height="492" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-20-58-662_com.whatsapp.webp" /></button>
                             <figcaption>SinuX · Follow-up</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View RenoPlus client feedback"
@@ -904,7 +905,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Encik Amin Taufiq praising the RenoPlus website" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-21-41-333_com.whatsapp.webp" /></button>
+                                    width="1279" height="1410" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-21-41-333_com.whatsapp.webp" /></button>
                             <figcaption>RenoPlus · Website feedback</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View landing page group feedback"
@@ -914,7 +915,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Landing page group discussing client expectations and website requirements"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-29-50-852_com.whatsapp.webp" /></button>
+                                    width="1279" height="1924" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-29-50-852_com.whatsapp.webp" /></button>
                             <figcaption>Landing page · Project discussion</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View SinuX and Ariff website feedback"
@@ -924,7 +925,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="SinuX and Ariff sharing positive feedback about website work" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-30-46-555_com.whatsapp.webp" /></button>
+                                    width="1260" height="2376" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-30-46-555_com.whatsapp.webp" /></button>
                             <figcaption>SinuX and Ariff · Website feedback</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button aria-label="View RenoPlus hosting setup update"
@@ -934,7 +935,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Cloudflare security configuration update for RenoPlus Management"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-31-11-618_com.whatsapp.webp" /></button>
+                                    width="1279" height="714" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-31-11-618_com.whatsapp.webp" /></button>
                             <figcaption>RenoPlus · Hosting update</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button
@@ -945,7 +946,7 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Encik Amin Taufiq describing the website as impressive" decoding="async"
                                     loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-31-54-359_com.whatsapp.webp" /></button>
+                                    width="1279" height="1617" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-31-54-359_com.whatsapp.webp" /></button>
                             <figcaption>RenoPlus · Client feedback</figcaption>
                         </figure>
                         <figure class="client-feedback-item"><button
@@ -956,32 +957,34 @@
                                 data-modal-open="clientImageModal" type="button"><img
                                     alt="Client suggests clearer page separation on mobile and appreciates the changes"
                                     decoding="async" loading="lazy"
-                                    src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-56-42-000_com.whatsapp.webp" /></button>
+                                    width="1279" height="1604" src="assets/images/client-gallery/messages/Screenshot_2026-12-05-20-56-42-000_com.whatsapp.webp" /></button>
                             <figcaption>Portfolio review · Mobile feedback</figcaption>
                         </figure>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="relative pt-20 pb-10 border-t border-white/[0.03] overflow-hidden px-6 md:px-12 xl:px-24">
-            <div class="max-w-[1400px] mx-auto w-full">
-                <div class="grid md:grid-cols-12 gap-8 items-end pb-12">
+        <section class="relative pt-20 pb-10 border-t border-white/[0.03] overflow-hidden">
+            <div class="px-6 md:px-12 xl:px-24">
+                <div class="max-w-[1400px] mx-auto grid md:grid-cols-12 gap-8 items-end pb-12">
                     <div class="md:col-span-8">
-                        <p class="text-[#00ff73] text-xs font-mono tracking-widest uppercase mb-3">Open to opportunities
-                        </p>
-                        <h2 class="text-4xl sm:text-5xl font-display text-white tracking-tight">Let's talk.</h2>
-                        <p class="mt-4 text-sm sm:text-base text-zinc-400 max-w-xl">For internships, job opportunities,
-                            or questions about my work.</p>
+                        <h2 class="text-4xl sm:text-5xl font-display text-white tracking-tight">Have a project in mind?</h2>
+                        <p class="mt-4 text-sm sm:text-base text-zinc-400 max-w-xl">Tell me what you want your website or system to do.</p>
                     </div>
                     <div class="md:col-span-4 md:flex md:justify-end">
                         <a class="inline-flex items-center gap-3 rounded-full bg-[#00ff73] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#33ff8f]"
-                            href="contact.html">Get in touch <i class="bi bi-arrow-up-right"></i></a>
+                            href="index.html#start-project">Start a project <i class="bi bi-arrow-up-right"></i></a>
                     </div>
                 </div>
+            </div>
+            <canvas id="perlis" class="compact" aria-hidden="true" hidden></canvas>
+            <div class="px-6 md:px-12 xl:px-24">
                 <footer
-                    class="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
+                    class="max-w-[1400px] mx-auto pt-6 portfolio-footer text-xs text-zinc-500">
                     <a class="text-sm font-display tracking-tight text-white" href="index.html">faiz<span
                             class="font-normal text-zinc-400">hadif</span></a>
+                    <span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span>
+                    <time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock>--:--:-- GMT+8</time>
                     <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
                         <a class="hover:text-white transition" href="about.html">About</a>
                         <a class="hover:text-white transition" href="education.html">Education</a>
@@ -1286,22 +1289,7 @@
     </section>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="assets/main.js"></script>
-    <script src="assets/portfolio.js"></script>
-    <aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--desktop">
-        <div class="portfolio-home-meta__group"><span aria-hidden="true" class="portfolio-home-meta__plus">+</span><span
-                aria-hidden="true" class="portfolio-home-meta__rule"></span><span
-                class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span
-                    class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span></div>
-        <div class="portfolio-home-meta__group portfolio-home-meta__group--time"><span aria-hidden="true"
-                class="portfolio-home-meta__rule"></span><time aria-label="Current local time in Kangar, Malaysia"
-                class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time></div>
-    </aside>
-    <aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--mobile">
-        <span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span
-                class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span><time
-            aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock
-            datetime="">--:--:-- GMT+8</time>
-    </aside>
+    <script src="assets/portfolio.js?v=20261227-2"></script>
     <aside aria-label="Portfolio website" class="portfolio-side-signature">faizhadif.me</aside>
 </body>
 

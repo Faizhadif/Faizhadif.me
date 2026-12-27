@@ -63,10 +63,25 @@ main > section:last-child,
 
 main > section:last-child { padding-bottom: 3rem; }
 .portfolio-home-meta { position: absolute; }
-body > .portfolio-home-meta {
-    position: static;
-    padding: 1.5rem clamp(1rem, 6vw, 6rem);
-    border-top: 1px solid var(--panel-edge);
+.portfolio-footer {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(max-content, 1fr);
+    grid-template-areas: "brand links credit" "place links clock";
+    align-items: center;
+    gap: .35rem 1rem;
+}
+.portfolio-footer > a { grid-area: brand; justify-self: start; }
+.portfolio-footer .portfolio-home-meta__location { grid-area: place; }
+.portfolio-footer nav { grid-area: links; }
+.portfolio-footer > span:last-child { grid-area: credit; justify-self: end; }
+.portfolio-footer time { grid-area: clock; justify-self: end; }
+@media (max-width: 767px) {
+    .portfolio-footer {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "brand clock" "place place" "links links" "credit credit";
+    }
+    .portfolio-footer nav { margin-block: .75rem; }
+    .portfolio-footer > span:last-child { justify-self: start; }
 }
 main :is(a, button):focus-visible, header :focus-visible {
     outline: 2px solid var(--portfolio-focus);
@@ -339,14 +354,24 @@ main :is(.portfolio-overview-card, article:not(.portfolio-item-card), .quality-l
     --projects-pagination-text: var(--portfolio-text-primary);
     --projects-pagination-hover: var(--pill);
     color: var(--portfolio-text-primary);
-    position: static;
-    width: fit-content;
-    margin: 2rem auto 1rem;
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
 }
 #portfolioMoreShell { overflow: visible; margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .projects-pagination {
+        translate: 0 var(--dock-lift, 0px);
+    }
+    /* A narrow reflection follows the glass in both directions. */
+    .projects-pagination::after {
+        content: "";
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(112deg, transparent 32%, var(--edge) 50%, transparent 68%);
+        transform: translateX(-80%);
+        transition: transform 520ms cubic-bezier(.22,.7,.25,1);
+    }
+    .projects-pagination.is-docked::after { transform: translateX(80%); }
+}
 #works:has(#projectGrid > article:not([hidden])) #portfolioMoreShell:has(article:not([hidden])) {
     margin-top: 3rem;
 }
