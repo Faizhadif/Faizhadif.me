@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Faiz Hadif · Perbandingan homepage</title>
+<style>
+body{margin:0 auto;max-width:1260px;padding:2vw;color:#f4f7f5;background:#191b1c;font:16px system-ui}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}
+h1{font-size:19px}button,a{color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+button{background:#303436;border:0;padding:10px 14px;border-radius:24px}button[aria-pressed=true]{background:#adfbcf;color:#05291b}
+main{display:grid;grid-template-columns:3.03fr 1fr;align-items:center;gap:2vw}
+img{display:block;width:100%;outline:1px solid #ffffff20}a:last-child{color:#abf7cc;padding:12px 0;display:inline-block}
+@media(max-width:700px){body{padding:16px}main{grid-template-columns:1fr}main a:nth-child(2){width:min(100%,390px);margin:auto}button{padding:9px}}
+</style>
+<header><h1>Faiz Hadif / Homepage</h1><nav aria-label="Pilih versi"><button>A · Asal</button><button>B · Refined</button><button>C · Liquid Glass</button></nav></header>
+<main><a><img alt="Desktop 1366 × 820"></a><a><img alt="Mobile 390 × 844"></a></main>
+<a id="preview">Buka homepage interaktif ↗</a>
+<script>
+const buttons = document.querySelectorAll('button')
+function select(i){
+  const id='abc'[i]
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  document.querySelectorAll('img').forEach((img,j)=>{
+    img.parentElement.href=img.src=id+(j?'-mobile':'')+'.jpeg'
+  })
+  document.querySelector('#preview').href=i?id+'.html':'../../index.html'
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+select(2)
+</script></html>

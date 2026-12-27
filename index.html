@@ -28,6 +28,8 @@
     <script src="assets/theme-init.js"></script>
     <link href="assets/tailwind.css" rel="stylesheet" />
     <link href="assets/portfolio.css" rel="stylesheet" />
+<link href="assets/emerald.css" rel="stylesheet" />
+    <script defer src="assets/emerald.js"></script>
 </head>
 
 <body>
@@ -122,7 +124,7 @@
         <section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 xl:px-24 w-full pt-10"
             id="home">
             <div
-                class="absolute right-[5%] top-1/2 -translate-y-1/2 h-[80vh] max-h-[800px] aspect-square pointer-events-none opacity-[0.42] hidden lg:block">
+                class="hero-orbit">
                 <div aria-hidden="true" class="hero-orbit-scene">
                     <div class="hero-orbit-wrap">
                         <span class="hero-orbit-ring"></span>
@@ -155,7 +157,7 @@
                         I'm Faiz</span>
                     <span class="font-bold block" data-hero-role="heading" data-hero-seq=""
                         style="--hero-delay: 430ms">Web
-                        Developer &amp; UI Engineer</span>
+                        Developer <span class="hero-role">&amp; UI Engineer</span></span>
                 </h1>
                 <p class="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base text-zinc-400 leading-relaxed"
                     data-hero-role="subheading" data-hero-seq="" style="--hero-delay: 560ms">I build responsive websites
@@ -201,17 +203,17 @@
                         <span class="text-[11px] text-zinc-500 font-medium">trusted partners</span>
                     </div>
                 </div>
-                <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="hero-actions mt-6 sm:mt-8 flex items-center gap-4">
                     <a class="flex items-center gap-3 bg-[#00ff73] text-black font-semibold rounded-[8px] px-6 py-[12px] hover:bg-[#00d660] transition-colors shadow-[0_0_20px_rgba(0,255,115,0.2)]"
                         href="contact.html">Get in touch</a>
-                    <a class="flex items-center gap-4 bg-[#111] border border-white/[0.08] text-white font-medium rounded-[8px] pl-6 pr-4 py-[12px] hover:border-white/20 transition group"
+                    <a class="flex items-center gap-4 border border-white/[0.08] text-white font-medium rounded-[8px] pl-6 pr-4 py-[12px] hover:border-white/20 transition group"
                         data-hero-role="cta" data-hero-seq="" href="projects.html" style="--hero-delay: 870ms">
                         Explore My Work <i
                             class="bi bi-arrow-up-right text-zinc-500 group-hover:text-white transition"></i>
                     </a>
                 </div>
             </div>
-            <div class="absolute bottom-10 right-6 md:right-12 lg:right-24 xl:right-[10%] w-[320px] sm:w-[350px] rounded-[20px] bg-gradient-to-br from-[#1c1c1c] to-[#0a0a0a] border border-white/[0.08] p-8 hidden md:flex flex-col justify-between shadow-2xl z-30 transform hover:-translate-y-2 transition duration-500 group hover:shadow-[0_20px_40px_rgba(0,255,115,0.05)] overflow-hidden"
+            <div class="absolute bottom-10 right-6 md:right-12 lg:right-24 xl:right-[10%] w-[320px] sm:w-[350px] rounded-[20px] border border-white/[0.08] p-8 hidden md:flex flex-col justify-between shadow-2xl z-30 transform hover:-translate-y-2 transition duration-500 group hover:shadow-[0_20px_40px_rgba(0,255,115,0.05)] overflow-hidden"
                 data-hero-role="visual" data-hero-seq="" style="--hero-delay: 980ms">
                 <div
                     class="absolute -right-10 -bottom-10 w-[200px] h-[200px] bg-[#00ff73]/[0.12] blur-[50px] rounded-full pointer-events-none">
@@ -228,6 +230,13 @@
                 </div>
             </div>
 
+            <aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--desktop">
+                <div class="portfolio-home-meta__group"><span aria-hidden="true" class="portfolio-home-meta__plus">+</span><span aria-hidden="true" class="portfolio-home-meta__rule"></span><span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span></div>
+                <div class="portfolio-home-meta__group portfolio-home-meta__group--time"><span aria-hidden="true" class="portfolio-home-meta__rule"></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time></div>
+            </aside>
+            <aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--mobile">
+                <span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time>
+            </aside>
         </section>
         <section class="py-9 border-y border-white/[0.03] bg-black/45">
             <div class="skills-ticker">
@@ -344,12 +353,6 @@
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="assets/main.js"></script>
     <script src="assets/portfolio.js"></script>
-<aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--desktop">
-    <div class="portfolio-home-meta__group"><span aria-hidden="true" class="portfolio-home-meta__plus">+</span><span aria-hidden="true" class="portfolio-home-meta__rule"></span><span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span></div>
-    <div class="portfolio-home-meta__group portfolio-home-meta__group--time"><span aria-hidden="true" class="portfolio-home-meta__rule"></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time></div>
-</aside>
-<aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--mobile">
-    <span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span><time aria-label="Current local time in Kangar, Malaysia" class="portfolio-home-meta__time" data-home-clock datetime="">--:--:-- GMT+8</time>
-</aside><aside aria-label="Portfolio website" class="portfolio-side-signature">faizhadif.me</aside></body>
+<aside aria-label="Portfolio website" class="portfolio-side-signature">faizhadif.me</aside></body>
 
 </html>
