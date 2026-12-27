@@ -30,6 +30,8 @@
     <link href="assets/portfolio.css" rel="stylesheet" />
 <link href="assets/emerald.css" rel="stylesheet" />
     <script defer src="assets/emerald.js"></script>
+    <link href="assets/showcase.css" rel="stylesheet" />
+    <script defer src="assets/showcase.js"></script>
 </head>
 
 <body>
@@ -123,6 +125,7 @@
     <main class="w-full relative z-10">
         <section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 xl:px-24 w-full pt-10"
             id="home">
+            <div class="hero-portrait" role="img" aria-label="Faiz Hadif holding a camera"></div>
             <div
                 class="hero-orbit">
                 <div aria-hidden="true" class="hero-orbit-scene">
@@ -146,7 +149,7 @@
                     href="https://wa.me/60138280843" rel="noopener noreferrer" target="_blank"><i
                         class="bi bi-whatsapp"></i></a>
             </aside>
-            <div class="relative z-10 w-full max-w-[1300px] mx-auto mt-8 sm:mt-0 lg:ml-8">
+            <div class="relative z-10 w-full max-w-[1300px] mx-auto lg:ml-8">
                 <p class="text-[10px] sm:text-[11px] font-bold tracking-widest text-[#00ff73] uppercase mb-4 sm:mb-6 opacity-90"
                     data-hero-role="badge" data-hero-seq="" style="--hero-delay: 180ms">
                     Design • Development • Web Systems </p>
@@ -213,22 +216,32 @@
                     </a>
                 </div>
             </div>
-            <div class="absolute bottom-10 right-6 md:right-12 lg:right-24 xl:right-[10%] w-[320px] sm:w-[350px] rounded-[20px] border border-white/[0.08] p-8 hidden md:flex flex-col justify-between shadow-2xl z-30 transform hover:-translate-y-2 transition duration-500 group hover:shadow-[0_20px_40px_rgba(0,255,115,0.05)] overflow-hidden"
-                data-hero-role="visual" data-hero-seq="" style="--hero-delay: 980ms">
-                <div
-                    class="absolute -right-10 -bottom-10 w-[200px] h-[200px] bg-[#00ff73]/[0.12] blur-[50px] rounded-full pointer-events-none">
+            <section class="showcase" aria-label="Featured projects" aria-roledescription="carousel" hidden>
+                <div class="sw-glass">
+                    <div class="sw-window" aria-hidden="true"></div>
+                    <div class="sw-top"><span>Featured work</span><span class="sw-count"></span></div>
+                    <div class="sw-caption">
+                        <h2></h2>
+                        <p class="sw-kind"></p>
+                    </div>
+                    <div class="sw-bottom">
+                        <button type="button" class="sw-prev" aria-label="Previous project">
+                            <i aria-hidden="true" class="bi bi-chevron-left"></i>
+                        </button>
+                        <button type="button" class="sw-toggle" aria-label="Pause slideshow">
+                            <i aria-hidden="true" class="bi bi-pause-fill"></i>
+                        </button>
+                        <button type="button" class="sw-next" aria-label="Next project">
+                            <i aria-hidden="true" class="bi bi-chevron-right"></i>
+                        </button>
+                        <div class="sw-progress" aria-hidden="true"><span></span></div>
+                        <button type="button" class="sw-view" data-modal-open="featuredProject" aria-haspopup="dialog">
+                            View project <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+                        </button>
+                    </div>
+                    <span class="sw-status" aria-live="polite" aria-atomic="true"></span>
                 </div>
-                <div class="relative z-10 flex flex-col gap-1">
-                    <h3 class="text-white font-semibold text-xl tracking-tight leading-tight">Explore my work</h3>
-                    <p class="text-zinc-400 text-sm">Explore my work, education, and approach to web development.</p>
-                </div>
-                <div class="relative z-10 flex items-center justify-between mt-10">
-                    <span class="text-[10px] text-zinc-600 font-mono tracking-wider">© 2026</span>
-                    <a class="bg-[#00ff73] text-black text-xs font-bold px-5 py-2.5 rounded-[6px] hover:bg-[#00d660] transition shadow-[0_0_20px_rgba(0,255,115,0.2)]"
-                        href="contact.html">
-                        Contact me </a>
-                </div>
-            </div>
+            </section>
 
             <aside aria-label="Faiz Hadif location and local time" class="portfolio-home-meta portfolio-home-meta--desktop">
                 <div class="portfolio-home-meta__group"><span aria-hidden="true" class="portfolio-home-meta__plus">+</span><span aria-hidden="true" class="portfolio-home-meta__rule"></span><span class="portfolio-home-meta__identity"><span class="portfolio-home-meta__name">Faiz Hadif</span><span class="portfolio-home-meta__location">Kangar, Perlis, Malaysia</span></span></div>
@@ -350,6 +363,64 @@
             </div>
         </section>
     </main>
+
+    <!-- Featured work in display order. Template images stay inert on mobile. -->
+    <template data-project="proj2" data-name="MEDIgreen" data-kind="Online ordering" data-tech="PHP / MySQL"
+        data-color="#82e643" data-title="MEDIgreen — Online Product Ordering" data-url="https://medigreen.my">
+        <img alt="MEDIgreen project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="assets/images/portfolio/medigreen-ecommerce.webp" />
+        <p class="text-sm text-zinc-400">Includes a product catalog, cart, and payment-ready checkout flow. </p>
+        <p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> PHP, MySQL, Tailwind, JavaScript.</p>
+    </template>
+    <template data-project="proj1" data-name="Banner Kangaq" data-kind="Print ordering" data-tech="PHP / MySQL"
+        data-color="#669aff" data-title="Banner Kangaq Printing Order — eCommerce" data-url="https://bannerkangaq.com">
+        <img alt="Banner Kangaq project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="assets/images/portfolio/bannerkangaq-ecommerce.webp" />
+        <p class="text-sm text-zinc-400">Includes print options, dynamic pricing, and cart management.</p>
+        <p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> PHP, MySQL, Tailwind/Bootstrap utilities, JavaScript.</p>
+    </template>
+    <template data-project="proj7" data-name="C-NuX" data-kind="Product checkout" data-tech="PHP"
+        data-color="#42e1ca" data-title="C-NuX Relaxing Spray" data-url="https://c-nux.com">
+        <img alt="C-NuX Relaxing Spray website preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="assets/images/portfolio/c-nux-relaxing-spray.webp" />
+        <p class="text-sm text-zinc-400">A product page for C-NuX Relaxing Spray, with product details and package options.</p>
+        <p class="text-sm text-zinc-400">Customers can review shipping details and place orders using COD or FPX where available.</p>
+    </template>
+    <template data-project="proj5" data-name="GLOMBANG" data-kind="Social media studio" data-tech="HTML / Tailwind"
+        data-color="#ffac65" data-title="GLOMBANG - Content &amp; Social Media Studio" data-url="https://glombang.com">
+        <img alt="GLOMBANG website preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="assets/images/portfolio/glombang-og.webp" />
+        <p class="text-sm text-zinc-400">A site for a content and social media studio serving Malaysian businesses.</p>
+        <p class="text-sm text-zinc-400"><span class="font-semibold text-white">Highlights:</span> A clear hero, service breakdown, and conversational bilingual copy.</p>
+        <p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML, CSS, Tailwind CSS, JavaScript, AOS.</p>
+    </template>
+    <template data-project="proj3" data-name="DH Education" data-kind="Education website" data-tech="HTML / Tailwind"
+        data-color="#82b2ff" data-title="DH Education — Educational Website" data-url="https://thedheducation.com">
+        <img alt="DH Education project preview" class="w-full rounded-2xl border border-white/[0.12] object-cover" decoding="async" fetchpriority="low" loading="lazy" src="assets/images/portfolio/dheducation.webp" />
+        <p class="text-sm text-zinc-400">Uses a consistent layout and content hierarchy across pages.</p>
+        <p class="text-sm text-zinc-400"><span class="font-semibold text-white">Stack:</span> HTML, Tailwind, JavaScript.</p>
+    </template>
+    <div aria-hidden="true" class="fixed inset-0 bg-black/70 hidden z-50" id="backdrop"></div>
+    <section aria-hidden="true" aria-labelledby="featured-title" aria-modal="true"
+        class="modal-shell fixed inset-0 hidden z-[60]" id="featuredProject" role="dialog">
+        <div class="min-h-full grid place-items-center p-4">
+            <div class="modal-panel w-full max-w-3xl rounded-3xl overflow-hidden bg-[#121212] border border-white/[0.12] shadow-2xl">
+                <div class="flex items-center justify-between p-5 border-b border-white/[0.1]">
+                    <h3 class="font-bold text-lg text-white" id="featured-title"></h3>
+                    <button aria-label="Close" type="button" data-modal-close
+                        class="w-10 h-10 grid place-items-center rounded-xl border border-white/[0.16] bg-white/[0.04] hover:bg-white/[0.1] text-white transition">
+                        <i aria-hidden="true" class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="modal-body p-5 sm:p-6 grid gap-4" data-lenis-prevent>
+                    <div class="grid gap-4" id="featured-details"></div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a id="featured-website" rel="noopener noreferrer" target="_blank"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-white/10 hover:bg-white/15 border border-white/[0.16] transition text-white">
+                            <i aria-hidden="true" class="bi bi-box-arrow-up-right"></i><span>Visit Website</span>
+                        </a>
+                        <a href="contact.html" class="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-emerald-500/90 hover:bg-emerald-500 transition text-white">Contact me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="assets/main.js"></script>
     <script src="assets/portfolio.js"></script>

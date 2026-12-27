@@ -1,0 +1,222 @@
+/* Featured work: the desktop hero retains the mobile portrait below 1024px. */
+.showcase {
+  display:none;
+  position:absolute;
+  z-index:30;
+  right:clamp(3rem,9.5%,12rem);
+  right:round(nearest,clamp(3rem,9.5%,12rem),1px);
+  bottom:64px;
+  width:366px;
+  color:#fff;
+}
+@media (min-width:1024px) {
+  .showcase:not([hidden]) { display:block }
+}
+@media (min-width:1024px) and (max-height:780px) {
+  #home { min-height:max(100svh,675px) }
+  .hero-orbit { top:41%; height:min(45vw,70svh) }
+  .showcase { bottom:61px }
+}
+@media (min-width:1024px) and (max-width:1160px) {
+  .showcase { right:6% }
+}
+
+.sw-glass {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-height:212px;
+  padding:16px 18px;
+  border:1px solid;
+  border-radius:23px;
+  overflow:hidden;
+  transition:transform 240ms ease-out;
+  background:#05120c;
+  gap:14px;
+  border-color:#d5fff94a;
+  box-shadow:0 12px 36px #00140e35, inset 0 1px #ffffff42;
+}
+
+.sw-glass::before, .sw-glass::after, .sw-window::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.sw-glass::before {
+  z-index:-1;
+  background:radial-gradient(ellipse 66% 58% at 95% 105%, var(--brand), transparent);
+  opacity:.17;
+}
+.sw-glass::after {
+  box-shadow:inset 0 1px #ffffff42;
+  border-radius:inherit;
+  opacity:0;
+  transition:opacity 200ms;
+  background:radial-gradient(ellipse 52% 56% at var(--px) var(--py),#fff2,transparent);
+}
+
+.sw-window {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  border-radius:inherit;
+}
+
+/* Frame the subject, trimming the client's own header above the viewport.
+   Dimensions are relative to the card, so the focal point survives scaling. */
+.sw-image[data-project=proj2] { --w:196%; --left:-32%; --top:-20%; --exposure:.80; --sat:.88 }
+.sw-image[data-project=proj1] { --w:154%; --left:-31%; --top:-17%; --exposure:.95; --sat:.98 }
+.sw-image[data-project=proj7] { --w:317%; --left:-156%; --top:-131%; --exposure:.94; --sat:.96 }
+.sw-image[data-project=proj5] { --w:179%; --left:-51%; --top:-35%; --exposure:.84; --sat:.91 }
+.sw-image[data-project=proj3] { --w:205%; --left:-73%; --top:-40%; --exposure:.8; --sat:.9 }
+.sw-image {
+  position:absolute;
+  width:var(--w);
+  height:auto;
+  max-width:none;
+  left:var(--left);
+  top:var(--top);
+  filter:brightness(var(--exposure)) saturate(var(--sat));
+  transform:none;
+  transition:filter 650ms ease,transform 650ms cubic-bezier(.22,.7,.25,1);
+}
+.sw-window::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+  -webkit-mask-image:linear-gradient(90deg,black 35%,transparent 66%);
+  mask-image:linear-gradient(90deg,black 35%,transparent 66%);
+  pointer-events:none;
+}
+.sw-window::after {
+  z-index:2;
+  background:
+    linear-gradient(to bottom,#000a,transparent 20%),
+    linear-gradient(to top,rgba(3,17,12,.92),rgba(3,17,12,.52) 23%,transparent 42%),
+    linear-gradient(to top right,rgba(5,18,12,.97) 6%,rgba(5,18,12,.91) 32%,rgba(5,18,12,.63) 49%,rgba(5,18,12,.07) 69%,transparent 93%);
+}
+/* Soften the residual quote and sale copy above the two portrait crops. */
+.sw-window:has(.sw-image:first-child:is([data-project=proj2],[data-project=proj7]))::before {
+  --soften:linear-gradient(90deg,black 46%,transparent 67%),linear-gradient(black,transparent 17%);
+  -webkit-mask-image:var(--soften);
+  mask-image:var(--soften);
+}
+
+.sw-top {
+  position:absolute;
+  inset:14px 16px auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-transform:uppercase;
+}
+.sw-top span {
+  border-radius:20px;
+  border:1px solid #f6fff944;
+  background:linear-gradient(155deg,#f0fff820,transparent 65%),#01191190;
+  box-shadow:inset 0 1px 1px #fff4,0 2px 6px #0002;
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  padding:6px 10px;
+  font:600 9px/1.2 var(--font-sans,sans-serif);
+  letter-spacing:.12em;
+}
+.sw-top .sw-count { font:500 10px/1.1 var(--font-mono,monospace); letter-spacing:.07em }
+.sw-caption h2 { font:700 26px/1.15 var(--font-display); letter-spacing:-.035em; text-shadow:0 1px 6px #021d14b3 }
+.sw-kind { color:#edf7f3; line-height:1.32; margin-top:5px; font-size:12px; font-weight:500; text-shadow:0 1px 4px #001008 }
+.sw-tech { color:#e3f0ebd6; font-weight:400 }
+
+.sw-status {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.sw-bottom { display:flex; align-items:center; gap:6px }
+.sw-bottom button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:white;
+  border-radius:32px;
+  font-size:12px;
+}
+.sw-bottom button:focus-visible { outline:2px solid white; outline-offset:2px }
+.sw-bottom button:active { transform:scale(.93) }
+.sw-bottom button:not(.sw-view) {
+  width:34px;
+  height:34px;
+  background:
+    radial-gradient(ellipse 42% 18% at var(--hot,35%) 5%,#ffffff94,transparent),
+    radial-gradient(ellipse 65% 34% at 65% 108%,#77ffc74d,transparent),
+    linear-gradient(150deg,#ffffff26,transparent 58%),#0e201c80;
+  border:1px solid #eafff943;
+  box-shadow:inset 0 1px 1px #fff5,inset 0 -2px 3px #c4ffee1a,0 3px 9px #0003;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  transition:transform .2s,border-color .2s;
+}
+.sw-bottom .sw-toggle { font-size:16px }
+.sw-progress {
+  flex:1;
+  overflow:hidden;
+  border-radius:5px;
+  height:5px;
+  background:#ffffff30;
+  margin-inline:6px;
+  box-shadow:inset 0 1px 2px #0004;
+}
+.sw-progress span {
+  display:block;
+  height:100%;
+  transform-origin:left;
+  border-radius:6px;
+  background:linear-gradient(90deg,#0fe98a,#7cffbc 76%,#e0fff2);
+  box-shadow:2px 0 8px #38ff9aba;
+}
+.sw-bottom .sw-view {
+  height:35px;
+  padding-inline:14px;
+  gap:8px;
+  border:1px solid;
+  font-weight:650;
+  white-space:nowrap;
+  position:relative;
+  overflow:hidden;
+  border-color:#ffffff42;
+  color:#031b11;
+  background:linear-gradient(#89ffc4,#2cf68e 60%,#0ce47e);
+  box-shadow:inset 0 1px 1px #fffc,inset 0 -2px 1px #028e564d,0 4px 16px #00ff7326;
+}
+.sw-view::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 36% 49% at var(--hot,30%) 0%,#fffa,transparent);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .showcase:hover .sw-glass { transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) }
+  .showcase:hover .sw-glass::after { opacity:1 }
+  .sw-view:hover { filter:brightness(1.09) }
+  .showcase:is(:hover,:focus-within) .sw-image {
+    filter:brightness(1) saturate(1.05);
+    transform:scale(1.035) translate(var(--mx,0),var(--my,0));
+  }
+  .sw-bottom button:not(.sw-view):hover {
+    transform:translateY(-1px) scale(1.055);
+    border-color:#caffeaab;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .showcase *, .sw-glass::after, .sw-bottom button:not(.sw-view) { transition:none }
+}
