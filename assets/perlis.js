@@ -5,7 +5,7 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const H = 160, horizon = 99, tau = Math.PI * 2;
+    const baseH = 160, skyPad = 56, H = baseH + skyPad, baseHorizon = 99, horizon = baseHorizon + skyPad, tau = Math.PI * 2;
     const { sin, cos, round, floor, abs, min, max } = Math;
     const skies = {
         dawn: {
@@ -94,12 +94,12 @@
         // Leave room between the sun and canopy on narrow and compact canvases.
         const ink = p.leaves[0], small = width < 420;
         const sunX = round(width * (small ? .36 : .41));
-        const sunY = night ? 52 : day ? 50 : 78;
+        const sunY = (night ? 52 : day ? 50 : 78) + skyPad;
         const treeX = round(width * (small ? .79 : .765));
         const treeScale = min(1.12, width / 315);
         const sky = layer(width, H, c => {
             const wash = c.createLinearGradient(0, 0, 0, horizon);
-            [0, .42, .78, 1].forEach((stop, i) => wash.addColorStop(stop, p.sky[i]));
+            [0, .54, .82, 1].forEach((stop, i) => wash.addColorStop(stop, p.sky[i]));
             pixel(c, wash, 0, 0, width, horizon);
             glow(c, p.halo, sunX, sunY, night ? 48 : 95, night ? .38 : .65);
             glow(c, p.sun, sunX, sunY, 25, .48);
@@ -112,11 +112,11 @@
             }
         });
 
-        const stars = Array.from({length: floor(width / 4)}, () => ({
-            x: rand() * width, y: 8 + rand() * 62, phase: rand() * tau
+        const stars = Array.from({length: floor(width / 2.8)}, () => ({
+            x: rand() * width, y: 4 + rand() * (62 + skyPad), phase: rand() * tau
         })).filter(s => abs(s.x - sunX) > 17 || abs(s.y - sunY) > 17);
-        const clouds = Array.from({length: Math.ceil(width / 52)}, (_, i) => {
-            const x = rand() * width, y = 27 + rand() * 54;
+        const clouds = Array.from({length: Math.ceil(width / 42)}, (_, i) => {
+            const x = rand() * width, y = 18 + rand() * (54 + skyPad);
             const image = layer(98, 18, c => {
                 for (let j = 0; j < 10; j++) {
                     const cx = 21 + rand() * 56;
@@ -131,7 +131,7 @@
         });
 
         // Angular limestone outcrops rise out of several hazy ridges.
-        const valley = layer(width, H, c => {
+        const valley = layer(width, baseH, c => {
             function ridge(profile, color, jaggedness) {
                 let index = 1;
                 for (let x = 0; x < width; x++) {
@@ -141,7 +141,7 @@
                     const edge = start + (end - start) * (pos - a) / (b - a);
                     const rough = sin(x * .16) + .62 * sin(x * .45) + (rand() - .5) * 1.7;
                     const y = round(edge + rough * jaggedness);
-                    pixel(c, color, x, y, 1, horizon - y);
+                    pixel(c, color, x, y, 1, baseHorizon - y);
                     if (abs(end - start) > 6 && y < 87) {
                         const face = .46 + .27 * sin(x * .38) + .2 * cos(x * .76) + rand() * .15;
                         const sunward = (end < start) === (x > sunX);
@@ -152,21 +152,21 @@
             ridge([[0,67],[.12,44],[.21,71],[.28,62],[.39,92],[.46,88],[.55,58],[.58,66],[.64,39],[.75,76],[.88,56],[1,42]], p.hills[0], 1.45);
             ridge([[0,71],[.04,57],[.085,56],[.1,42],[.13,40],[.15,48],[.167,70],[.193,67],[.21,54],[.236,57],[.25,78],[.34,87],[.41,95],[.49,90],[.535,72],[.56,71],[.585,50],[.615,53],[.636,77],[.68,84],[.8,68],[.92,62],[1,46]], p.hills[1], 1.2);
             ridge([[0,52],[.044,58],[.08,82],[.15,75],[.195,85],[.275,84],[.35,94],[.43,97],[.51,91],[.59,84],[.62,72],[.68,69],[.76,92],[1,54]], p.hills[2], .85);
-            const mist = c.createLinearGradient(0, 76, 0, horizon);
+            const mist = c.createLinearGradient(0, 76, 0, baseHorizon);
             mist.addColorStop(0, p.sky[3] + '00');
             mist.addColorStop(1, p.sky[3] + '83');
-            pixel(c, mist, 0, 76, width, horizon - 76);
+            pixel(c, mist, 0, 76, width, baseHorizon - 76);
             for (let i = 0; i < width / 7; i++) {
                 pixel(c, p.sky[3] + '29', rand() * width, 86 + rand() * 12, rand() * 34);
             }
             ridge([[0,81],[.15,91],[.25,94],[.42,98],[.57,94],[.7,92],[.82,77],[1,70]], p.hills[3], .48);
 
             // Flooded paddy plots, rice shoots and raised paths in perspective.
-            const water = c.createLinearGradient(0, horizon, 0, 148);
+            const water = c.createLinearGradient(0, baseHorizon, 0, 148);
             p.water.forEach((shade, i) => water.addColorStop(i / 2, shade));
-            pixel(c, water, 0, horizon, width, H - horizon);
+            pixel(c, water, 0, baseHorizon, width, baseH - baseHorizon);
             for (let i = 0; i < width * 1.4; i++) {
-                pixel(c, rand() > .6 ? '#ffefb82e' : '#061d3821', rand() * width, horizon + rand() * 46, 1 + rand() * 9);
+                pixel(c, rand() > .6 ? '#ffefb82e' : '#061d3821', rand() * width, baseHorizon + rand() * 46, 1 + rand() * 9);
             }
             for (let y = 100; y < 145; y += 2) {
                 const spread = 6 + (y - 100) * .8;
@@ -225,10 +225,10 @@
                 if (rand() > .92 && !day) pixel(c, p.sun, x, 97, 2);
             }
         });
-        const rootY = 134;
+        const rootY = 134 + skyPad;
         const tx = x => round(treeX + x * treeScale);
         const ty = y => round(rootY + y * treeScale);
-        const ground = x => round(141 - 13 * Math.exp(-(((x - treeX) / (width * .21)) ** 2))
+        const ground = x => round(141 + skyPad - 13 * Math.exp(-(((x - treeX) / (width * .21)) ** 2))
             - 12 * Math.exp(-((x / (width * .15)) ** 2)) + 1.6 * sin(x * .045));
 
         const bank = layer(width, H, c => {
@@ -326,14 +326,14 @@
                 shade: rand() > .72 ? 2 : floor(rand() * 2), stalk: rand() > .85 };
         });
         const flies = Array.from({length: floor(width / 16)}, () => ({
-            x: rand() * width, y: 90 + rand() * 52, phase: rand() * tau, speed: .25 + rand() * .5
+            x: rand() * width, y: 90 + skyPad + rand() * 52, phase: rand() * tau, speed: .25 + rand() * .5
         }));
         const spark = layer(13, 13, c => {
             glow(c, '#76ff9d', 6, 6, 6, .46);
             pixel(c, '#deff98', 6, 6, 1, 1);
         });
         const ripples = Array.from({length: 26}, () => ({
-            x: sunX + (rand() - .5) * 49, y: 100 + rand() * 30, phase: rand() * tau
+            x: sunX + (rand() - .5) * 49, y: 100 + skyPad + rand() * 30, phase: rand() * tau
         }));
 
         return function draw(t, pointer) {
@@ -354,7 +354,7 @@
                 ctx.drawImage(cloud.image, round(x), round(cloud.y - 13));
             }
             ctx.globalAlpha = 1;
-            ctx.drawImage(valley, 0, 0);
+            ctx.drawImage(valley, 0, skyPad);
             for (const ripple of ripples) {
                 ctx.globalAlpha = .52 * max(0, sin(ripple.phase + t * 1.6));
                 pixel(ctx, p.sun, ripple.x + sin(t + ripple.phase) * 2, ripple.y, 3);

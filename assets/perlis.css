@@ -3,8 +3,26 @@
 #perlis:not([hidden]) { display: block; }
 #perlis {
     width: 100%;
-    height: clamp(15rem, 27vw, 32rem);
+    height: clamp(20.25rem, 36.45vw, 43.2rem);
     image-rendering: pixelated;
-    mask-image: linear-gradient(transparent, black 28%, black 89%, transparent);
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.14) 7%,
+        rgba(0, 0, 0, 0.45) 15%,
+        rgba(0, 0, 0, 0.82) 23%,
+        black 31%,
+        black 89%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.14) 7%,
+        rgba(0, 0, 0, 0.45) 15%,
+        rgba(0, 0, 0, 0.82) 23%,
+        black 31%,
+        black 89%,
+        transparent 100%
+    );
 }
-#perlis.compact { height: clamp(11rem, 18vw, 22rem); }
