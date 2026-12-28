@@ -314,20 +314,24 @@ document.addEventListener('DOMContentLoaded', () => {
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit',
-            hour12: false,
+            hourCycle: 'h23',
         });
 
+        let clockTimer;
         const updateHomeClock = () => {
+            window.clearTimeout(clockTimer);
+            if (document.hidden) return;
             const now = new Date();
             const displayTime = `${homeTimeFormatter.format(now)} GMT+8`;
             homeClockNodes.forEach((node) => {
                 node.textContent = displayTime;
                 node.dateTime = now.toISOString();
             });
+            clockTimer = window.setTimeout(updateHomeClock, 1000 - now.getMilliseconds());
         };
 
         updateHomeClock();
-        const homeClockInterval = window.setInterval(updateHomeClock, 1000);
-        window.addEventListener('pagehide', () => window.clearInterval(homeClockInterval), { once: true });
+        document.addEventListener('visibilitychange', updateHomeClock);
+        window.addEventListener('pageshow', updateHomeClock);
     }
 });

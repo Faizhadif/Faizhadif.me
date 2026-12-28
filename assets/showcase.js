@@ -78,6 +78,78 @@
         modal.querySelector('.modal-body').scrollTop = 0;
     }
     view.addEventListener('click', () => populate(projects[index]), {capture: true});
+
+    // Keep a single project link per service. Touch layouts show it under its own heading.
+    const services = document.querySelector('.services');
+    if (services) {
+        const stage = services.querySelector('.service-stage');
+        const compact = matchMedia('(max-width: 899px), (hover: none)');
+        const items = Array.from(services.querySelectorAll('.service'), row => {
+            const link = row.querySelector('.service-preview');
+            const project = document.querySelector('template[data-project="' + link.dataset.work + '"]');
+            const image = project.content.querySelector('img').cloneNode();
+            image.alt = '';
+            image.className = '';
+            image.loading = 'lazy';
+            link.append(image);
+
+            const title = row.querySelector('h3');
+            const button = document.createElement('button');
+            const icon = document.createElement('i');
+            icon.setAttribute('aria-hidden', 'true');
+            button.type = 'button';
+            button.append(...title.childNodes, icon);
+            title.append(button);
+            button.dataset.work = link.dataset.work;
+            button.dataset.modalOpen = link.dataset.modalOpen;
+            return { row, button, link, icon };
+        });
+
+        function selectService(selected) {
+            for (const {row, link} of items) {
+                row.classList.toggle('is-active', row === selected);
+                link.inert = row !== selected;
+            }
+        }
+        for (const {row, button, link} of items) {
+            const activate = () => {
+                if (!compact.matches) selectService(row);
+            };
+            row.addEventListener('pointerenter', activate);
+            button.addEventListener('focus', activate);
+            button.addEventListener('click', event => {
+                if (!compact.matches) return selectService(row);
+                // Expand in place before the shared project-dialog handlers run.
+                event.stopImmediatePropagation();
+                link.hidden = !link.hidden;
+                button.setAttribute('aria-expanded', String(!link.hidden));
+            }, {capture: true});
+        }
+        function layoutServices() {
+            services.classList.toggle('is-compact', compact.matches);
+            for (const {row, button, link, icon} of items) {
+                icon.className = compact.matches ? 'bi bi-chevron-down' : 'bi bi-arrow-up-right';
+                link.hidden = compact.matches && link !== items[0].link;
+                if (compact.matches) {
+                    row.append(link);
+                    link.inert = false;
+                    row.classList.remove('is-active');
+                    button.removeAttribute('aria-haspopup');
+                    button.setAttribute('aria-controls', link.id);
+                    button.setAttribute('aria-expanded', String(!link.hidden));
+                } else {
+                    stage.append(link);
+                    button.removeAttribute('aria-controls');
+                    button.removeAttribute('aria-expanded');
+                    button.setAttribute('aria-haspopup', 'dialog');
+                }
+            }
+            if (!compact.matches) selectService(items[0].row);
+        }
+        layoutServices();
+        compact.addEventListener('change', layoutServices);
+    }
+
     document.querySelectorAll('[data-work]').forEach(link => {
         const project = document.querySelector('template[data-project="' + link.dataset.work + '"]');
         link.addEventListener('click', event => {

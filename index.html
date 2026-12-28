@@ -32,10 +32,12 @@
 <link href="assets/emerald.css" rel="stylesheet" />
     <script defer src="assets/emerald.js"></script>
     <link href="assets/showcase.css?v=20261227-1" rel="stylesheet" />
-    <script defer src="assets/showcase.js"></script>
-    <link rel="stylesheet" href="assets/home.css?v=perlis-4" />
-    <link rel="stylesheet" href="assets/perlis.css?v=5" />
-    <script defer src="assets/perlis.js?v=5"></script>
+    <script defer src="assets/showcase.js?v=services-2"></script>
+    <link rel="stylesheet" href="assets/home.css?v=process-1" />
+    <link rel="stylesheet" href="assets/process.css?v=8" />
+    <script defer src="assets/process.js?v=10"></script>
+    <link rel="stylesheet" href="assets/perlis.css?v=8" />
+    <script defer src="assets/perlis.js?v=live-2"></script>
     <script defer src="assets/brief.js"></script>
     <script defer src="assets/print-demo.js"></script>
 </head>
@@ -307,35 +309,168 @@
             </div>
         </section>
         <section class="home-section" aria-labelledby="services-title">
-            <div class="home-wrap home-split">
+            <div class="home-wrap home-split services">
                 <div>
                     <h2 id="services-title">What I Do</h2>
                     <p class="home-note">Need help with an existing site? We can discuss maintenance too.</p>
+                    <div class="service-stage"></div>
                 </div>
-                <dl class="service-list">
-                    <div>
-                        <dt>Website Development</dt>
-                        <dd>Business websites, portfolios and landing pages that explain what you offer and how to reach you.</dd>
+                <div class="service-list">
+                    <div class="service">
+                        <div class="service-copy">
+                            <h3><span aria-hidden="true">01</span>Website Development</h3>
+                            <p>Business websites, portfolios and landing pages that explain what you offer and how to reach you.</p>
+                        </div>
+                        <a id="service-proj3" class="service-preview" href="https://thedheducation.com" data-work="proj3"
+                            data-modal-open="featuredProject" aria-haspopup="dialog">
+                            <span class="service-bar">DH Education<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
+                        </a>
                     </div>
-                    <div>
-                        <dt>E-commerce</dt>
-                        <dd>Online stores with product options, shopping carts and checkout.</dd>
+                    <div class="service">
+                        <div class="service-copy">
+                            <h3><span aria-hidden="true">02</span>E-commerce</h3>
+                            <p>Online stores with product options, shopping carts and checkout.</p>
+                        </div>
+                        <a id="service-proj1" class="service-preview" href="https://bannerkangaq.com" data-work="proj1"
+                            data-modal-open="featuredProject" aria-haspopup="dialog">
+                            <span class="service-bar">Banner Kangaq<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
+                        </a>
                     </div>
-                    <div>
-                        <dt>Custom Web Systems</dt>
-                        <dd>Dashboards and tools for your team to prepare quotes, track orders or manage projects.</dd>
+                    <div class="service">
+                        <div class="service-copy">
+                            <h3><span aria-hidden="true">03</span>Custom Web Systems</h3>
+                            <p>Dashboards and tools for your team to prepare quotes, track orders or manage projects.</p>
+                        </div>
+                        <a id="service-proj9" class="service-preview" href="https://renoplusmanagement.com" data-work="proj9"
+                            data-modal-open="featuredProject" aria-haspopup="dialog">
+                            <span class="service-bar">RenoPlus Management<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
+                        </a>
                     </div>
-                </dl>
+                </div>
             </div>
         </section>
         <section class="home-section process" aria-labelledby="process-title">
             <div class="home-wrap">
                 <h2 id="process-title">How I Work</h2>
-                <ol>
-                    <li><h3>Discuss the project</h3><p>We talk through your business, who will use the site and what they need to do.</p></li>
-                    <li><h3>Agree on a plan</h3><p>We decide which features matter first and agree on the scope, budget and timeline.</p></li>
-                    <li><h3>Build and review</h3><p>I build the site, walk you through it and test the key steps with you before launch.</p></li>
-                </ol>
+                <p>From our first conversation to launch.</p>
+                <div class="flow-map">
+                    <ol role="list">
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <g class="flow-reply">
+                                                <path class="flow-fill" d="M47 26H74Q82 26 82 34V46Q82 54 74 54H72L74 62L62 54H47Q39 54 39 46V34Q39 26 47 26Z"/>
+                                                <path d="M58 37H71M52 44H66"/>
+                                            </g>
+                                            <g class="flow-chat">
+                                                <path class="flow-panel" d="M21 10H51Q59 10 59 18V31Q59 39 51 39H33L21 47L23 39H21Q13 39 13 31V18Q13 10 21 10Z"/>
+                                                <circle cx="26" cy="25" r="2.4"/><circle cx="36" cy="25" r="2.4"/><circle cx="46" cy="25" r="2.4"/>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">01</span>Discovery<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">Tell me about your business, who your customers are and what they need to do online.</span>
+                                </summary>
+                                <p>A rough idea is enough. For example, you might want customers to request a quote without calling.</p>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <rect class="flow-panel" x="23" y="12" width="50" height="52" rx="7"/>
+                                            <rect class="flow-fill" x="37" y="7" width="22" height="10" rx="4"/>
+                                            <path d="M47 28H63M47 40H59M47 52H62"/>
+                                            <g class="flow-ticks"><path pathLength="1" d="M31 27l3 3 6-7"/><path pathLength="1" d="M31 39l3 3 6-7"/><path pathLength="1" d="M31 51l3 3 6-7"/></g>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">02</span>Planning<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">We agree on the features, budget and timeline before work starts.</span>
+                                </summary>
+                                <p>We separate what you need at launch from features that can wait for a later phase.</p>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <rect class="flow-panel" x="11" y="11" width="74" height="50" rx="7"/>
+                                            <path d="M11 22H85M18 17h1m5 0h1m5 0h1M20 32h22M20 38h16"/>
+                                            <g class="flow-layout">
+                                                <rect class="flow-fill" x="50" y="29" width="27" height="24" rx="3"/>
+                                                <path d="M51 48l8-8 5 5 5-6 7 7"/>
+                                                <circle cx="58" cy="35" r="1.5"/>
+                                                <rect class="flow-solid" x="20" y="45" width="16" height="6" rx="3"/>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">03</span>Design<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">We work out the layout, visual style and how visitors will find their way around.</span>
+                                </summary>
+                                <p>You can share brand colours, photos or websites you like. We use them to guide the design.</p>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <rect class="flow-panel" x="11" y="11" width="74" height="50" rx="7"/>
+                                            <path d="M11 22H85M18 17h1m5 0h1m5 0h1"/>
+                                            <path class="flow-accent" d="M27 34l-7 7 7 7m14-14 7 7-7 7m-5-17-5 20"/>
+                                            <g class="flow-code"><path pathLength="1" d="M57 34h18"/><path pathLength="1" d="M61 41h11"/><path pathLength="1" d="M57 48h8"/></g>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">04</span>Development<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">I build the pages and connect the features your customers will use.</span>
+                                </summary>
+                                <p>For an online store, this means connecting product options, the shopping cart and checkout.</p>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <rect class="flow-panel" x="13" y="12" width="68" height="45" rx="7"/>
+                                            <path d="M13 23H81M20 18h1m5 0h1m5 0h1"/>
+                                            <rect class="flow-fill flow-press" x="25" y="31" width="41" height="18" rx="9"/>
+                                            <path class="flow-accent flow-check" pathLength="1" d="M37 40l5 5 10-10"/>
+                                            <path class="flow-cursor" d="M59 40l19 9-8 4-4 9Z"/>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">05</span>Review &amp; Testing<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">You try the site, share feedback and test the important steps with me.</span>
+                                </summary>
+                                <p>For example, we can send a test enquiry from a phone and check that it reaches the right inbox.</p>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="flow-node" aria-hidden="true">
+                                        <svg viewBox="0 0 96 72" focusable="false">
+                                            <rect class="flow-panel" x="9" y="11" width="78" height="51" rx="7"/>
+                                            <path d="M9 22H87M16 17h1m5 0h1m5 0h1"/>
+                                            <g class="flow-live"><rect class="flow-fill" x="19" y="31" width="58" height="22" rx="11"/>
+                                                <circle class="flow-solid" cx="30" cy="42" r="3.5"/>
+                                                <text x="40" y="46.5">Live</text>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="flow-title"><span class="flow-number" aria-hidden="true">06</span>Launch<i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                                    <span class="flow-copy">We check the final version, agree when to go live and discuss what comes next.</span>
+                                </summary>
+                                <p>We can walk through how to update the site and talk about any ongoing support you need.</p>
+                            </details>
+                        </li>
+                    </ol>
+                </div>
+                <a class="brief-action" href="#start-project">Discuss Your Project <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
             </div>
         </section>
         <section id="feedback" class="home-section" aria-labelledby="feedback-title">
@@ -476,7 +611,7 @@
     </section>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="assets/main.js"></script>
-    <script src="assets/portfolio.js"></script>
+    <script src="assets/portfolio.js?v=20261228-1"></script>
 <aside aria-label="Portfolio website" class="portfolio-side-signature">faizhadif.me</aside></body>
 
 </html>

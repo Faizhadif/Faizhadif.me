@@ -1,28 +1,28 @@
 /* Hallmark · theme: custom (existing Emerald portfolio) · shape: component · signature: Perlis pixel landscape at local time */
 /* Fade the sky and grass into the surrounding page in both themes. */
 #perlis:not([hidden]) { display: block; }
+#perlis[role="button"] { cursor: pointer; }
+#perlis[role="button"]:focus-visible {
+    outline: 2px dashed var(--portfolio-text-muted);
+    outline-offset: -5px;
+}
+#perlis.scene-arrival:target { outline: none; }
+:root {
+    --perlis-fade: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.14) 7%,
+        rgba(0, 0, 0, 0.45) 15%,
+        rgba(0, 0, 0, 0.82) 23%,
+        black 31%,
+        black 89%,
+        transparent 100%
+    );
+}
 #perlis {
     width: 100%;
     height: clamp(20.25rem, 36.45vw, 43.2rem);
     image-rendering: pixelated;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.14) 7%,
-        rgba(0, 0, 0, 0.45) 15%,
-        rgba(0, 0, 0, 0.82) 23%,
-        black 31%,
-        black 89%,
-        transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.14) 7%,
-        rgba(0, 0, 0, 0.45) 15%,
-        rgba(0, 0, 0, 0.82) 23%,
-        black 31%,
-        black 89%,
-        transparent 100%
-    );
+    -webkit-mask-image: var(--perlis-fade);
+    mask-image: var(--perlis-fade);
 }
