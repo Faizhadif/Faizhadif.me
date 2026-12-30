@@ -44,6 +44,31 @@ test('Kangar routines favour rest, vary with the hour and avoid immediate repeat
     });
 });
 
+test('a quiet hair sweep settles, can be triggered on the fringe and leaves face taps intact',()=>{
+    const picks=[.5,.99];
+    assert.equal(routine(720,false,'watch',()=>picks.shift()),'hair');
+    assert.notEqual(routine(720,false,'hair',()=>.5),'hair');
+    const {pair,frame}=field('hair');
+    const {faiz:f}=frame(0);
+    assert.equal(f.gesture,'hair');
+    for(let i=1;i<=96;i++) {
+        frame(i/24);
+        pair.draw(i/24,true,noop);
+    }
+    assert.equal(f.gesture,'');
+    const top=f.floor+cameraOffset(f,4).waist-29;
+    assert(pair.hit(f.x,top,4,120));
+    frame(4.5);
+    assert.equal(f.gesture,'hair');
+    pair.hit(f.x,top,4.5,120);
+    frame(5);
+    assert.equal(f.age,1);
+    assert(pair.hit(f.x,f.floor-35,5,120));
+    frame(5.1);
+    assert.equal(f.pose,'wave');
+    assert.equal(f.gesture,'');
+});
+
 test('each preview reaches its intended action, including delayed callbacks',()=>{
     const seen=new Set();
     const kinds=['walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn',

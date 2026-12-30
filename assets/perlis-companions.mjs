@@ -1,7 +1,7 @@
-import {routine} from './perlis-routine.mjs';
+import {routine} from './perlis-routine.mjs?v=hair-1';
 import {drawAccents} from './perlis-accents.mjs';
 import {dialogue} from './perlis-dialogue.mjs?v=field-1';
-import {drawFaiz,planWalk,cameraOffset} from './perlis-faiz.mjs?v=field-1';
+import {drawFaiz,planWalk,cameraOffset} from './perlis-faiz.mjs?v=hair-1';
 
 // One visible-time clock for the landscape, both characters and the lettering.
 export function prepareSpeech(canvas) {
@@ -92,7 +92,7 @@ export function prepareSpeech(canvas) {
     return {say,draw,hide,active:()=>!!page};
 }
 
-const previews=new Set(['walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn','rest',
+const previews=new Set(['walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn','hair','rest',
     'nap','groom','moon','laptop','attention','coffee','doze','bomb','meteor','frog','butterfly','cuddle']);
 
 export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewActivity=null) {
@@ -198,7 +198,7 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         } else if (kind==='butterfly' || kind==='frog') {
             catTo(faiz.x+side*32);
             approach=true;
-        } else if (kind==='stretch' || kind==='yawn' || kind==='groom' || kind==='watch') {
+        } else if (kind==='stretch' || kind==='yawn' || kind==='groom' || kind==='watch' || kind==='hair') {
             // These quiet activities don't require either character to move.
             cat.facing=cat.x<faiz.x ? 1 : -1;
         } else {
@@ -274,7 +274,17 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         const onCamera = faiz.pose!=='laptop' && abs(x-lensX)<=7 && abs(y-lensY)<=6;
         if (onCamera && (!onCat || Math.hypot(x-lensX,y-lensY)<Math.hypot(catX,catY))) snap(t);
         else if (onCat) pet(t);
-        else if (abs(x-faiz.x)<=13 && y>=faiz.floor-(faiz.seated?40:52) && y<=faiz.floor+3) greet(t,minute);
+        else if (!faiz.seated && !faiz.gait && !faiz.umbrella && !lens.held &&
+            abs(x-faiz.x)<=10 && y>=lensY-34 && y<=lensY-23 && !faiz.review) {
+            // Keep face taps for greetings. Let the current sweep finish on repeated taps.
+            if (faiz.gesture==='hair') return true;
+            const direction=faiz.facing;
+            begin('hair',t,4.5);
+            faiz.facing=direction;
+            lastAction='hair';
+            first=false;
+            nextSpeech=max(nextSpeech,t+5);
+        } else if (abs(x-faiz.x)<=13 && y>=faiz.floor-(faiz.seated?40:52) && y<=faiz.floor+3) greet(t,minute);
         else return false;
         return true;
     }
@@ -438,7 +448,8 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         faiz.umbrella=action==='shelter' && rain;
         faiz.point=sky && age<3.4;
         faiz.review=photo && !approach && t>faiz.shot+1.6 && t<faiz.shot+4.1;
-        faiz.gesture=attention && (cat.x-faiz.x)*faiz.facing<0 ? 'pet' : action==='coffee' && ready && age>2 && age<6 ? 'sip' :
+        faiz.gesture=action==='hair' && age<4 ? 'hair' :
+            attention && (cat.x-faiz.x)*faiz.facing<0 ? 'pet' : action==='coffee' && ready && age>2 && age<6 ? 'sip' :
             action==='yawn' && age<2.6 ? 'yawn' : action==='yawn' && age<4.5 ? 'eyes' :
             action==='stretch' && age<4 ? 'stretch' : desk && !nod && age>7.7 && age<9.5 ? 'think' : '';
         faiz.lookX=attention || (nod && age>5) ? -1 : tracking ? Math.sign(pointer.x-faiz.x)*faiz.facing :

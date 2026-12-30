@@ -1,4 +1,4 @@
-import {companions,prepareSpeech} from './perlis-companions.mjs?v=field-1';
+import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
 // Perlis footer. A stable seed keeps each composition consistent across themes.
 (() => {
     const canvas = document.getElementById('perlis');

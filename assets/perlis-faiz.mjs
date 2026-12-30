@@ -80,10 +80,17 @@ export function drawFaiz(c,tools,faiz,t,night) {
     const sit=faiz.sit ?? Number(seated);
     const {held:holding,waist,x:cx,y:cy} = cameraOffset(faiz,t);
     const {gesture,lookX=0,lookY=0,sleeping,umbrella,point,review}=faiz;
+    // Two little sweeps through the fringe. The curls settle a beat after his hand.
+    const tousle=gesture==='hair';
+    const reach=tousle ? Math.min(1,age/.65,(4-age)/.65) : 0;
+    const lift=reach*reach*(3-2*reach);
+    const sweep=offset=>.5-.5*cos(Math.PI*4*Math.min(1,max(0,(age-.7-offset)/2.5)));
+    const stroke=tousle ? sweep(0) : 0;
+    const curl=tousle ? sweep(.13) : 0;
     const stretching=gesture==='stretch';
     const yawning=gesture==='yawn';
     const blink = sleeping || yawning || gesture==='eyes' || (t+1.3)%4.8 < .15 || (t+1.5)%9.6 < .08;
-    const smile = pose === 'laugh' || pose === 'rub' || stretching || (pose==='wave' && age<.7);
+    const smile = (tousle && stroke>.8) || pose === 'laugh' || pose === 'rub' || stretching || (pose==='wave' && age<.7);
     const flash = t-shot;
     const waving = pose === 'wave' || pose === 'call';
 
@@ -175,7 +182,7 @@ export function drawFaiz(c,tools,faiz,t,night) {
 
     // Wavy fringe, parted highlights and warm rim light from the fields.
     c.save();
-    const nod=sleeping ? 3+round(.6*sin(t*2)) : pose==='rub'?2 : pose==='moon'||stretching?-1:0;
+    const nod=tousle ? round(stroke) : sleeping ? 3+round(.6*sin(t*2)) : pose==='rub'?2 : pose==='moon'||stretching?-1:0;
     c.translate((sleeping?3:pose==='rub'?2:0)+lookX,-15+nod+lookY);
     p(edge,-7,-12,17,11);
     p(edge,-4,-5,13,6);
@@ -191,9 +198,14 @@ export function drawFaiz(c,tools,faiz,t,night) {
     p(lit,5,-4);
     const colors = {a:'#0c1823',b:'#182635',c:'#304254',d:night?'#619694':'#577777'};
     hair.forEach((row,j)=>{
-        for(let i=0;i<row.length;i++) if(row[i] !== ' ') p(colors[row[i]],i-10,j-18);
+        for(let i=0;i<row.length;i++) if(row[i] !== ' ') {
+            const x=i-10;
+            const wave=curl ? round(curl*max(0,3-max(0,abs(x+3)-1)*.5)) : 0;
+            p(colors[row[i]],x,j-18-wave);
+        }
     });
-    p(rim,-5,-17,3);
+    p(rim,-5,-17-round(2.5*curl));
+    p(rim,-4,-17-round(3*curl),2);
     p(rim,4,-18,2);
     p(rim,8,-16,2);
     p(edge,-5,-8,2,4);
@@ -250,6 +262,19 @@ export function drawFaiz(c,tools,faiz,t,night) {
     } else if(review) {
         arm(1,14,-10,12,-5);
         arm(-1,7,-9,-3,-5);
+    } else if (tousle) {
+        // Arc around the ear so the watch and fingers stay clear of his eyes.
+        const arc=round(6*sin(Math.PI*lift));
+        const hx=-9+round(lift*(4-3*stroke+lookX))-arc;
+        const hy=-1+round(lift*(-26-3*stroke+lookY+nod));
+        arm(1,10,-1,10,-7);
+        arm(-1,hx,hy,-10-round(5*lift)-round(arc/2),-7-round(11*lift));
+        if(lift>.9) {
+            p(skin,hx,hy-1,4,2);
+            p(lit,hx+1,hy-2,3);
+            p(cheek,hx+2,hy,2);
+            p(lit,hx+2,hy+1,3);
+        }
     } else if (stretching) {
         const reach=Math.min(1,age*2,(4-age)*2);
         for(const side of [-1,1]) {

@@ -19,7 +19,7 @@ export function routine(minute,night,last,random=Math.random) {
     const rare = night ? ['meteor','coffee','doze','bomb','cuddle'] :
         ['butterfly','frog','bomb','cuddle'];
     const roll=random();
-    const group=roll<.70 ? quiet : roll<.95 ? active : rare;
+    const group=roll<.70 ? [...quiet,'hair'] : roll<.95 ? active : rare;
     const options=group.filter(k=>k!==last);
     return options[Math.floor(random()*options.length)];
 }
