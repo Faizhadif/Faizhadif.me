@@ -1,3 +1,7 @@
+import {existsSync} from 'node:fs';
+import {portfolio} from '../assets/portfolio-projects.mjs';
+import {visit} from '../assets/perlis-session.mjs';
+import {stories,pickStories} from '../assets/perlis-stories.mjs';
 // Run with node --test src/perlis.test.mjs. No browser or packages needed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,19 +12,20 @@ import {cameraOffset} from '../assets/perlis-faiz.mjs';
 const noop=()=>{};
 const sky={night:true,sunX:70};
 const ground=x=>180+Math.round(Math.sin(x/17)*4);
-function field(activity,width=224,reduced=false) {
+function field(activity,width=224,reduced=false,memory,album) {
     let faiz;
     const log=[];
     const speech={hide:noop,active:()=>false,say:key=>log.push(key),draw(t,f){faiz=f}};
     const ctx={save:noop,restore:noop,translate:noop,scale:noop};
     const pair=companions(ctx,{pixel:noop,line:noop,oval:noop,glow:noop},speech,
-        width,ground,Math.round(width*.765),reduced,activity);
+        width,ground,Math.round(width*.765),reduced,activity,memory,album);
     const cat=pair.cat;
     function frame(t,dt=1/24,wet=false,pointer) {
         const event=pair.step(t,dt,sky,wet,120,pointer);
         if (!reduced) {
             assert([cat.x,cat.floor,faiz.x,faiz.floor,cat.lift,faiz.sit].every(Number.isFinite));
-            assert(cat.x>=12 && cat.x<=width-12);
+            const margin=activity==='pick' ? -20 : 12;
+            assert(cat.x>=margin && cat.x<=width-margin);
             assert(faiz.x>=16 && faiz.x<=width-16);
             assert.equal(cat.floor,ground(Math.round(cat.x))+5);
         }
@@ -74,7 +79,8 @@ test('each preview reaches its intended action, including delayed callbacks',()=
     const kinds=['walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn',
         'rest','nap','groom','moon','laptop','attention','coffee','doze','bomb','meteor','frog','butterfly','cuddle'];
     for(const kind of kinds) {
-        const {pair,frame}=field(kind);
+        let sulking=false;
+        const {pair,frame}=field(kind,224,false,{remember(mood){sulking=mood==='sulking';}});
         for(let i=0;i<24*9;i++) {
             const t=i/24;
             const {faiz:f,cat:c,event}=frame(t);
@@ -92,7 +98,10 @@ test('each preview reaches its intended action, including delayed callbacks',()=
             if(f.pose==='laptop') {
                 assert.equal(c.lift,0);
                 if(!c.walking) {
-                    assert.equal(c.facing,Math.sign(f.x-c.x));
+                    // After eight seconds an ignored Oyen may deliberately turn away.
+                    if(sulking) assert(kind==='laptop' && t>8);
+                    assert.equal(c.sulking,sulking);
+                    assert.equal(c.facing,Math.sign(f.x-c.x)*(sulking ? -1 : 1));
                     const gap=(c.x-f.x)*f.facing;
                     assert(gap<=-24 || gap>=37);
                 }
@@ -158,4 +167,103 @@ test('reduced motion keeps the scene still and silent',()=>{
     assert.equal(pair.cat.x,x);
     assert.equal(pair.cat.lift,0);
     assert.deepEqual(log,[]);
+});
+
+test('project picks exhaust the shared catalogue across pages and survive blocked storage',()=>{
+    const store=new Map();
+    const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+    let time=1000;
+    const open=()=>visit(storage,()=>.37,()=>time);
+    const first=open();
+    assert(!first.returning);
+    first.remember('playful');
+    assert(open().returning);
+    assert.equal(open().mood,'playful');
+    const cards=Array.from({length:portfolio.length},()=>open().next());
+    assert.equal(new Set(cards.map(p=>p.project)).size,portfolio.length);
+    assert.notEqual(open().next().project,cards.at(-1).project);
+    assert(open().explored && !open().canSuggest);
+    time+=121000;
+    assert.equal(open().mood,null);
+    assert(open().canSuggest);
+    const blocked=visit({getItem(){throw Error()},setItem(){throw Error()}});
+    assert.notEqual(blocked.next().project,blocked.next().project);
+    for(const p of portfolio) {
+        assert(p.name && p.kind && p.alt && p.title && p.paragraphs.length);
+        assert.equal(new URL(p.url).protocol,'https:');
+        assert(existsSync(new URL('../'+p.image,import.meta.url)));
+    }
+});
+
+test('each project story opens a single card after its dialogue, even on a wide bank',()=>{
+    for(const width of [184,592,940]) for(const kind of pickStories) {
+        const events=[];
+        let end=0,now=0;
+        const speech={hide:noop,active:()=>now<end,say(k,words,t){
+            end=t+(Array.isArray(words)?words:[words]).reduce((v,w,i)=>v+w.length*.044+(i%2?1.8:3.1)+.08,0);
+        },draw:noop};
+        const album={open:false,show(mode){assert(now>=end);events.push(mode);this.open=true;}};
+        const pair=companions({}, {},speech,width,ground,Math.round(width*.765),false,kind,visit({}),album);
+        for(let n=0;n<24*24;n++) {
+            now=n/24;
+            pair.step(now,1/24,sky,false,120);
+        }
+        assert.deepEqual(events,[kind],kind+' on '+width);
+    }
+});
+
+test('the new story beats reach the renderer and finish without invalid coordinates',()=>{
+    const seen=new Set();
+    for(const kind of stories) {
+        if(pickStories.includes(kind))continue;
+        const {frame,pair,log}=field(kind);
+        for(let i=0;i<24*(kind==='bug'?13:7);i++) {
+            const t=i/24;
+            const {faiz:f,cat:c,event}=frame(t,1/24,false,{x:84,y:135,pull:1});
+            if(i%5===0) pair.draw(t,true,noop);
+            if(f.gesture)seen.add(f.gesture);
+            if(f.pockets)seen.add('pockets');
+            if(f.fast)seen.add('fast');
+            if(c.carry)seen.add(c.carry);
+            if(event?.type)seen.add(event.type);
+            for(const prop of ['box','peek','loaf','beg','spin','yawn','sleeping'])if(c[prop])seen.add(prop);
+        }
+        for(const topic of log)seen.add(topic);
+    }
+    for(const k of ['collar','watchtime','pockets','splash','selfie','phone','sigh','startle','hum','shy',
+        'slap','laces','box','peek','loaf','beg','spin','yawn','sleeping','gift','leaf','idea','fast','win',
+        'nudge','outtake','solved','point']) assert(seen.has(k),k);
+});
+
+test('manual browsing cancels the pending automatic card and keeps Oyen in play',()=>{
+    const album={serial:0,open:false,show(){assert.fail('duplicate card');}};
+    const {frame,pair}=field('pick',592,false,visit({}),album);
+    for(let i=0;i<24*14;i++){
+        if(i===22){album.open=true;album.serial++;}
+        if(i===72) album.open=false;
+        frame(i/24);
+    }
+    assert(pair.cat.x>0 && pair.cat.x<592);
+});
+
+test('the next page recognises petting and repeated greetings make Faiz shy',()=>{
+    const store=new Map();
+    const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+    const first=visit(storage);
+    const a=field(null,260,false,first);
+    a.frame(0);
+    a.pair.pet(.2);
+    a.pair.pet(.7);
+    assert.equal(first.mood,'playful');
+    const next=visit(storage);
+    const b=field(null,260,false,next);
+    b.frame(0);
+    b.frame(1);
+    assert(b.log.includes('rememberCat'));
+    for(const t of [4,4.3,4.6])b.pair.greet(t,120);
+    assert.equal(next.mood,'shy');
+    assert.equal(b.frame(5).faiz.gesture,'shy');
+    first.next();
+    next.restore();
+    assert.notEqual(next.next().project,JSON.parse(store.values().next().value).seen[0]);
 });

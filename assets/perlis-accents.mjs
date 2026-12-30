@@ -26,6 +26,50 @@ export function drawAccents(ctx,tools,faiz,cat,t,action,night,approach,ground) {
             }
         }
     }
+    const x=round(faiz.x), y=faiz.floor, side=faiz.facing;
+    const fx=n=>x+side*n;
+    if(faiz.gesture==='idea') {
+        const cy=y-49;
+        tools.glow(ctx,'#ffdb76',x,cy,14,.42);
+        tools.oval(ctx,'#ffbe33',x,cy,4,4);
+        p(cream,x-2,cy-2,2,3);
+        p('#8099a3',x-2,cy+4,5,2);
+        for(const d of [-1,1]) p(cream,x+d*7,cy-1,2);
+    }
+    if(faiz.gesture==='hum') {
+        // Silent, drifting notes.
+        for(let i=0;i<2;i++) {
+            const u=(age*.58+i*.5)%1;
+            const a=fx(13+u*8), b=y-35-u*18;
+            p(cream,a,b,2,6);
+            p(cream,a,b,4,2);
+            p(cream,a-2,b+5,4,2);
+        }
+    }
+    if(faiz.gesture==='slap') {
+        const a=fx(14+7*sin(age*4)),b=y-39+sin(age*5)*8;
+        p(dark,a,b,3,2);
+        p(cream,a-1,b-1,2);
+        p(cream,a+3,b-1,2);
+    }
+    if(faiz.gesture==='startle') {
+        p(cream,x-1,y-61,3,6);
+        p(cream,x-1,y-53,3,2);
+    }
+    if(action==='stone' && age>1.9 && age<=2.65) {
+        const u=(age-1.9)/.75;
+        const cy=(y-33)*(1-u)+171*u-17*sin(u*Math.PI);
+        p('#596570',fx(18+18*u),cy,4,3);
+        p(cream,fx(18+18*u)+1,cy,2);
+    }
+    if(cat.beg && !cat.speaking) {
+        p(cream,cat.x,cat.floor-27,2,2);
+        p(cream,cat.x+3,cat.floor-31,3,3);
+        tools.oval(ctx,cream,cat.x+6,cat.floor-38,9,5);
+        p('#d37643',cat.x+2,cat.floor-39,6,3);
+        p('#d37643',cat.x+8,cat.floor-40,2,5);
+        p(dark,cat.x+3,cat.floor-39);
+    }
     if(approach) return;
     if(action==='butterfly' || (action==='chase' && !night && cat.chase)) {
         const land=action==='butterfly';

@@ -1,6 +1,7 @@
+import {portfolio} from './portfolio-projects.mjs';
 (() => {
     const card = document.querySelector('.showcase');
-    const projects = Array.from(document.querySelectorAll('template[data-project]:not([data-grid-only])'));
+    const projects = portfolio.filter(item => !item.gridOnly);
     if (!card || !projects.length) return;
 
     const desktop = matchMedia('(min-width: 1024px)');
@@ -37,12 +38,12 @@
     function show(next, manual = false) {
         index = (next + projects.length) % projects.length;
         const slide = projects[index];
-        const { project, name, kind, color } = slide.dataset;
+        const { project, name, kind, color } = slide;
         const image = new Image();
         image.alt = '';
         image.className = 'sw-image';
         image.dataset.project = project;
-        image.src = slide.content.querySelector('img').getAttribute('src');
+        image.src = slide.image;
 
         const previous = frame.firstElementChild;
         frame.replaceChildren(image);
@@ -71,16 +72,26 @@
 
     // Fill the shared dialog before portfolio.js opens it and moves focus.
     function populate(slide) {
-        modal.dataset.project = slide.dataset.project;
-        modal.querySelector('#featured-title').textContent = slide.dataset.title;
-        modal.querySelector('#featured-website').href = slide.dataset.url;
-        modal.querySelector('#featured-details').replaceChildren(slide.content.cloneNode(true));
+        modal.dataset.project = slide.project;
+        modal.querySelector('#featured-title').textContent = slide.title;
+        modal.querySelector('#featured-website').href = slide.url;
+        const image = new Image();
+        image.src = slide.image;
+        image.alt = slide.alt;
+        image.className = 'w-full rounded-2xl border border-white/[0.12] object-cover';
+        const copy = slide.paragraphs.map(text => {
+            const paragraph = document.createElement('p');
+            paragraph.className = 'text-sm text-zinc-400';
+            paragraph.textContent = text;
+            return paragraph;
+        });
+        modal.querySelector('#featured-details').replaceChildren(image, ...copy);
         modal.querySelector('.modal-body').scrollTop = 0;
     }
     view.addEventListener('click', () => populate(projects[index]), {capture: true});
 
     document.querySelectorAll('[data-work]').forEach(link => {
-        const project = document.querySelector('template[data-project="' + link.dataset.work + '"]');
+        const project = portfolio.find(item => item.project === link.dataset.work);
         link.addEventListener('click', event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
                 event.stopImmediatePropagation();

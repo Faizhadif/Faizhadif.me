@@ -1,10 +1,11 @@
+import {storyDirector,stories,nextStory,pickStories} from './perlis-stories.mjs';
 import {routine} from './perlis-routine.mjs?v=hair-1';
-import {drawAccents} from './perlis-accents.mjs';
-import {dialogue} from './perlis-dialogue.mjs?v=field-1';
-import {drawFaiz,planWalk,cameraOffset} from './perlis-faiz.mjs?v=hair-1';
+import {drawAccents} from './perlis-accents.mjs?v=picks-1';
+import {dialogue} from './perlis-dialogue.mjs?v=picks-1';
+import {drawFaiz,planWalk,cameraOffset} from './perlis-faiz.mjs?v=picks-1';
 
 // One visible-time clock for the landscape, both characters and the lettering.
-export function prepareSpeech(canvas) {
+export function prepareSpeech(canvas,voice) {
     const stage = document.createElement('div');
     stage.className = 'perlis-stage';
     canvas.before(stage);
@@ -61,6 +62,7 @@ export function prepareSpeech(canvas) {
         }
         const n = Math.min(page.words.length,1+Math.floor(age/.044));
         if(n!==count) {
+            voice?.(page,count,n,topic,cat);
             text.textContent=page.words.slice(0,n);
             rest.textContent=page.words.slice(n);
             count=n;
@@ -92,10 +94,10 @@ export function prepareSpeech(canvas) {
     return {say,draw,hide,active:()=>!!page};
 }
 
-const previews=new Set(['walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn','hair','rest',
+const previews=new Set([...stories,'walk','follow','watch','rub','photo','call','chase','zoom','stretch','yawn','hair','rest',
     'nap','groom','moon','laptop','attention','coffee','doze','bomb','meteor','frog','butterfly','cuddle']);
 
-export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewActivity=null) {
+export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewActivity=null,visit,album,sound) {
     const {min,max,abs,round,sin} = Math;
     const rand = Math.random;
     const talk = dialogue(rand);
@@ -109,6 +111,8 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
     const sleeping = ['nap','cuddle'];
     let action, began, until, nextSpeech, rain, lastAction, approach, phase, first=true;
     let pets=0, lastFlash=-3, nextVisitor=46+rand()*18, afterWalk, leaf, meteor;
+    const director=storyDirector({faiz,cat,width,treeX,catTo,speak,shoot,visit,album,speech});
+    let suggestAt=Infinity,lastGreeting=-5,greetings=0,curiousSince,followingPointer=false,pockets=false;
     speech.hide();
 
     function catTo(x,speed=38) {
@@ -131,10 +135,12 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         began=t;
         until=t+duration;
         phase=0;
+        pockets=false;
         approach=false;
         afterWalk=null;
         leaf=null;
-        cat.target=cat.x;
+        // A greeting may interrupt Oyen while he is fetching a print offscreen.
+        cat.target=clamp(cat.x);
         cat.jump=-2;
         cat.lift=0;
         cat.sleeping=false;
@@ -170,12 +176,26 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         approach=true;
     }
     function encounter(kind,t) {
+        if(kind==='pockets') {
+            const dir=faiz.x>width*.5?-1:1;
+            walkTo(faiz.x+dir*min(width*.3,110),t,{speed:16});
+            pockets=true;
+            return;
+        }
+        if(stories.has(kind)) {
+            begin(kind,t,kind==='bug'?14:pickStories.includes(kind)?19:9);
+            faiz.facing=sideOfFaiz(42);
+            director.start(kind,t);
+            return;
+        }
         if (kind==='walk' || kind==='follow') {
             const dir=faiz.x>width*.48 ? -1 : 1;
             const distance=kind==='follow' ? min(width*.26,82) : min(width*.38,154);
             walkTo(faiz.x+dir*distance,t,{then:kind==='follow'?'recall':null});
             return;
         }
+        if(working.includes(kind)) visit?.remember('focused');
+        if(sleeping.includes(kind)) visit?.remember('sleepy');
         const desk=working.includes(kind);
         const nap=sleeping.includes(kind);
         const duration=nap ? 15 : desk ? 12 : kind==='moon'||kind==='rest' ? 10 : 7;
@@ -208,15 +228,29 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         }
     }
     function wander(t,scene,minute) {
-        const kind=sleeping.includes(action) ? 'stretch' : routine(minute,scene.night,lastAction,rand);
+        const kind=sleeping.includes(action) ? 'stretch' :
+            followingPointer ? 'cursor' :
+            rand()<.39 ? nextStory(visit?.mood,lastAction,rand) : routine(minute,scene.night,lastAction,rand);
+        followingPointer=false;
         lastAction=kind;
         if (sleeping.includes(kind) && abs(faiz.x-(treeX-14))>20) {
             walkTo(treeX-14,t,{speed:28,then:kind});
         } else encounter(kind,t);
     }
     function greet(t,minute) {
+        greetings=t-lastGreeting<2.5 ? greetings+1 : 1;
+        lastGreeting=t;
+        if(!first && greetings>=3) {
+            encounter('shy',t);
+            visit?.remember('shy');
+            greetings=0;
+            speak('bashful',t);
+            return;
+        }
         begin('wave',t,5.3);
-        speak(talk.topic(minute,'wave',first),t);
+        const returning=first && visit?.returning;
+        speak(returning ? (visit.mood==='playful'?'rememberCat':'again') : talk.topic(minute,'wave',first),t);
+        if(!returning || !visit.mood) visit?.remember('happy');
     }
     function snap(t) {
         begin('photo',t,5.6);
@@ -227,7 +261,8 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
     }
     function pet(t) {
         const response=pets++%3;
-        if (working.includes(action) || sleeping.includes(action) || response===1) {
+        visit?.remember(pets>1?'playful':'happy');
+        if (working.includes(action) || faiz.pose==='laptop' || sleeping.includes(action) || response===1) {
             // A gentle tap keeps a resting cat beside Faiz, away from the keys.
             cat.purr=t;
         } else {
@@ -288,11 +323,12 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         else return false;
         return true;
     }
-    function act(t,scene,shower,minute) {
+    function act(t,scene,shower,minute,pointer) {
         if(!action) {
             begin('idle',t,6);
             nextSpeech=t+.85;
             nextVisitor+=t;
+            if (album && !previewActivity) suggestAt=t+12+rand()*7;
             // A named scene preview runs once and then rejoins the normal routine.
             if (!reduced && previews.has(previewActivity)) {
                 first=false;
@@ -301,7 +337,8 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
                 encounter(previewActivity,t);
             }
         }
-        if (reduced) return;
+        if (reduced || album?.open) return;
+        album?.position?.(faiz.x<width*.5);
         if(shower && !rain) {
             walkTo(treeX-42,t,{speed:58,shelter:true});
             if(!speech.active()) speak('rain',t);
@@ -315,7 +352,13 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         if (afterWalk && !faiz.gait && abs(faiz.x-faiz.target)<=.01 && !rain) {
             encounter(afterWalk,t);
         }
-        if(t>=until && !faiz.gait && !approach && !rain && !speech.active()) wander(t,scene,minute);
+        if(t>=until && !faiz.gait && !approach && !rain && !speech.active()) {
+            // Allow time for the exchange to finish before the next passing shower.
+            if(t>=suggestAt && visit?.canSuggest && t%108<40) {
+                suggestAt=Infinity;
+                encounter(pickStories[Math.floor(rand()*pickStories.length)],t);
+            } else wander(t,scene,minute);
+        }
         const age=t-began;
         if((action==='call'||action==='recall') && !phase && age>1.45) {
             catTo(faiz.x+faiz.facing*23,84);
@@ -348,6 +391,15 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
                 phase=1;
             }
         }
+        if(action==='laptop' && age>8 && !phase && !approach) {
+            phase=!(cat.purr>=began) && rand()<.5 ? 1 : 2;
+            if(phase===1) visit?.remember('sulking');
+        }
+        if(stories.has(action)) {
+            const event=director.tick(action,t,pointer);
+            if(event) return event;
+            if(pickStories.includes(action) || album?.open) return;
+        }
         if(!speech.active() && !sleeping.includes(action) && action!=='doze' && action!=='yawn') {
             if(t>=nextVisitor && !rain) {
                 speak('visitor',t);
@@ -360,7 +412,7 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         }
     }
     function step(t,dt,scene,wet,minute,pointer) {
-        act(t,scene,wet,minute);
+        const event=act(t,scene,wet,minute,pointer);
         const age=t-began;
         const dx=faiz.target-faiz.x;
         if(abs(dx)>.01) {
@@ -428,6 +480,13 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         const nod=ready && action==='doze' && age>2.5 && age<7.3;
         const nearby=pointer && pointer.pull>.1 && !reduced;
         const headY=floorAt(faiz.x)-(desk || sky || nap ? 26 : 36);
+        if(nearby && abs(pointer.x-faiz.x)<80 && action!=='cursor' && !stories.has(action)) {
+            curiousSince??=t;
+            if(t-curiousSince>1.25 && !followingPointer) {
+                followingPointer=true;
+                visit?.remember('curious');
+            }
+        } else curiousSince=null;
         const tracking=nearby && !faiz.gait && abs(pointer.x-faiz.x)<62 && abs(pointer.y-headY)<45;
         cat.alert=nearby && abs(pointer.x-cat.x)<24 && abs(pointer.y-floorAt(cat.x)+9)<23;
         const purring=t-cat.purr<2;
@@ -439,11 +498,10 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         cat.twitch=cat.alert || (calling && age<2.4) || (photo && t>=faiz.shot && t<faiz.shot+.8);
         cat.paw=ready && (attention || (nod && age>5.3));
         cat.crouch=cat.chase && !phase && abs(cat.target-cat.x)<19;
+        cat.sulking=action==='laptop' && phase===1 && !(cat.purr>=began);
+        if(cat.sulking) cat.facing=cat.x<faiz.x?-1:1;
         cat.age=age;
         faiz.seated=desk || sky || nap || action==='rest';
-        // Bend at the knees over a few frames. Never move a planted walking shoe.
-        const change=dt/.36;
-        faiz.sit=faiz.gait ? 0 : min(1,max(0,faiz.sit+(faiz.seated?change:-change)));
         faiz.sleeping=(nap && ready && age>2.4 && age<12.8) || nod;
         faiz.umbrella=action==='shelter' && rain;
         faiz.point=sky && age<3.4;
@@ -458,18 +516,35 @@ export function companions(ctx,tools,speech,width,ground,treeX,reduced,previewAc
         faiz.floor=floorAt(faiz.x);
         cat.floor=floorAt(cat.x)+2;
         faiz.age=age;
+        faiz.fast=false;
+        faiz.pockets=pockets && !!faiz.gait;
+        cat.box=cat.peek=cat.loaf=cat.spin=cat.beg=cat.yawn=false;
+        cat.carry='';
+        if(stories.has(action)) director.pose(action,t);
+        if(action==='frog' && ready && age>1.45 && !phase) {
+            cat.jump=t;
+            catTo(cat.x-faiz.facing*12,45);
+            phase=1;
+        }
+        // Bend at the knees without shifting a planted walking shoe.
+        const change=dt/.36;
+        faiz.sit=faiz.gait ? 0 : min(1,max(0,faiz.sit+(faiz.seated?change:-change)));
         cat.speaking=faiz.speaking=false;
-        if(!reduced) speech.draw(t,faiz,cat);
+        if(!reduced) {
+            speech.draw(t,faiz,cat);
+            sound?.actors(action,faiz,cat,t);
+        }
+        if (event==='splash') return {type:'splash',x:faiz.x+faiz.facing*36};
         if (meteor && t>=meteor) {
             meteor=null;
             return 'meteor';
         }
     }
     function draw(t,night,drawTabby) {
-        const behind=working.includes(action) && cat.walking;
+        const behind=faiz.pose==='laptop' && cat.walking;
         if (behind) drawTabby(cat,cat.floor,t,night);
         drawFaiz(ctx,tools,faiz,t,night);
-        if (!behind) drawTabby(cat,cat.floor,t,night);
+        if (!behind && !cat.peek) drawTabby(cat,cat.floor,t,night);
         drawAccents(ctx,tools,faiz,cat,t,action,night,approach,ground);
     }
     return {cat,step,draw,hit,grass,steer,pet,snap,greet,lookUp,catchLeaf};

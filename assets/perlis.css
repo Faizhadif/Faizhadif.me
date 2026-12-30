@@ -94,3 +94,201 @@
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+:root {
+    --pick-paper: #f6fff9;
+    --pick-glass: #254543e8;
+    --pick-deep: #071c20f5;
+    --pick-edge: #e7fff952;
+    --pick-shine: #fff3;
+    --pick-paw: #ffbd77;
+    --pick-dim: #c4dfd9;
+    --pick-ink: #062419;
+    --pick-accent: #64f4b1;
+    --pick-hover: #d6fff322;
+}
+/* Oyen's project print floats in the sky without changing the height of the bank. */
+.picks-trigger,.picks-card {
+    position:absolute;
+    z-index:2;
+    color:var(--pick-paper);
+    background:linear-gradient(135deg,var(--pick-glass),var(--pick-deep) 72%);
+    border:1px solid var(--pick-edge);
+    box-shadow:inset 0 1px var(--pick-shine);
+    backdrop-filter:blur(16px);
+    font-size:.875rem;
+    line-height:1.25;
+}
+.picks-trigger[hidden],.picks-card[hidden],.picks-contact[hidden]{display:none}
+.picks-trigger {
+    left:max(5%,1rem);
+    top:12%;
+    display:flex;
+    align-items:center;
+    gap:.55rem;
+    padding:.7rem 1rem;
+    border-radius:2rem;
+    font-weight:600;
+    cursor:pointer;
+}
+.picks-trigger svg,.picks-top svg{color:var(--pick-paw)}
+.picks-card {
+    width:min(19rem,calc(100% - 1.5rem));
+    left:max(6%,1rem);
+    top:9%;
+    padding:.5rem .875rem .875rem;
+    border-radius:1.35rem;
+}
+.picks-top,.picks-actions {display:flex;align-items:center;gap:.65rem}
+.picks-top {font:700 .75rem ui-monospace,monospace;letter-spacing:.12em;color:var(--pick-paper)}
+.picks-close {margin-left:auto;width:2.25rem;height:2.25rem;font:400 1.45rem/1 sans-serif;border-radius:50%}
+.picks-card button{cursor:pointer}
+.picks-content img {width:100%;height:clamp(6rem,10vw,9.5rem);object-fit:cover;object-position:top;border-radius:.75rem;background:var(--pick-dim)}
+.picks-content div {margin:.75rem .15rem}
+.picks-content strong {display:block;font-size:1.2rem;letter-spacing:-.03em}
+.picks-content span {color:var(--pick-dim);font-size:.84rem}
+.picks-actions a,.picks-next {display:flex;align-items:center;justify-content:center;gap:.38rem;min-height:2.65rem;border-radius:2rem;flex:1;white-space:nowrap;font-weight:650}
+.picks-actions a {color:var(--pick-ink);background:var(--pick-accent)}
+.picks-actions span{font-size:1.12em}
+.picks-next {border:1px solid var(--pick-edge)}
+.picks-contact {display:block;text-align:center;padding:.68rem 0 0;color:var(--pick-accent)}
+.picks-trigger:hover,.picks-card button:hover{background-color:var(--pick-hover)}
+.picks-card a:hover {text-decoration:underline}
+.perlis-stage :is(.picks-trigger,.picks-card a,.picks-card button):focus-visible{outline:3px solid var(--pick-paper);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+    .picks-card:not([hidden]){animation:pick-arrive .38s ease-out both}
+    @keyframes pick-arrive {from{opacity:0;translate:0 12px;rotate:-2deg}}
+}
+@media(max-width:1150px){
+    .picks-card{top:5%;width:min(21rem,calc(100% - 1.5rem));padding:.35rem .75rem .65rem}
+    .picks-content{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:.7rem;margin:.18rem 0 .6rem}
+    .picks-content img{height:4.1rem;object-position:top left;border-radius:.48rem}
+    .picks-content div{margin:0}
+    .picks-content strong{font-size:1rem}
+    .picks-content span{font-size:.8rem}
+}
+@media(max-width:660px){
+    .picks-card {left:50%;translate:-50% 0;top:2%}
+    .picks-trigger {top:5%;font-size:.78rem;padding:.6rem .8rem}
+    .perlis-stage:has(.perlis-speech:not([hidden])) .picks-trigger:not(:focus-visible){visibility:hidden}
+    .picks-actions{font-size:.82rem}
+    .picks-contact{padding-top:.48rem}
+    .picks-card:not([hidden]){animation-name:perlis-say}
+}
+
+@media(min-width:661px){
+    .picks-card.picks-right {left:auto;right:max(6%,1rem)}
+}
+
+.perlis-stage :is(.picks-trigger,.picks-card a,.picks-card button):active {filter:brightness(.87)}
+
+@media(min-width:1151px) {
+    .picks-card[data-mode="polaroid"] .picks-content img {
+        border:5px solid var(--perlis-paper);
+        border-bottom-width:14px;
+        border-radius:.18rem;
+        rotate:-1.5deg;
+        margin-block:.25rem .9rem;
+    }
+}
+
+/* The speaker toggles the whole soundscape. The sliders keep their own levels. */
+.perlis-audio {
+    position:absolute;
+    z-index:3;
+    top:12%;
+    right:max(5%,1rem);
+    color:var(--pick-paper);
+    font-size:.875rem;
+    font-weight:600;
+    line-height:1.2;
+}
+.perlis-audio[hidden],.sound-panel[hidden] {display:none}
+@media(min-width:661px) {
+    .perlis-stage:has(.picks-card.picks-right:not([hidden])) .perlis-audio {left:max(5%,1rem);right:auto}
+}
+.sound-bar,.sound-panel {
+    background:linear-gradient(135deg,var(--pick-glass),var(--pick-deep) 72%);
+    border:1px solid var(--pick-edge);
+    box-shadow:inset 0 1px var(--pick-shine);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+}
+.sound-bar {display:flex;border-radius:2rem}
+.perlis-audio button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:2.6rem;
+    border:0;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    cursor:pointer;
+}
+.sound-toggle {gap:.5rem;padding:0 .85rem 0 1rem;border-radius:2rem 0 0 2rem}
+.sound-toggle[aria-pressed=true] svg,.perlis-audio .sound-mute {color:var(--pick-accent)}
+.sound-toggle[aria-pressed=true] .sound-off,.sound-toggle[aria-pressed=false] .sound-on {display:none}
+.perlis-audio .sound-settings {width:2.75rem;border-left:1px solid var(--pick-edge);border-radius:0 2rem 2rem 0}
+.sound-panel {
+    position:absolute;
+    top:calc(100% + .5rem);
+    right:0;
+    width:min(19rem,calc(100vw - 2rem));
+    padding:.38rem 1rem .8rem;
+    border-radius:1.25rem;
+    background-color:var(--pick-deep);
+}
+.sound-title {display:flex;align-items:center;justify-content:space-between;gap:.2rem}
+.perlis-audio .sound-mute {border-radius:.65rem;padding:0 .4rem;font-size:.8rem}
+.sound-panel label {
+    display:grid;
+    align-items:center;
+    grid-template-columns:5rem 1fr 2.55rem;
+    gap:.45rem;
+    font-size:.81rem;
+    color:var(--pick-dim);
+}
+.sound-panel label span {text-align:right;font-variant-numeric:tabular-nums}
+.sound-panel input {
+    width:100%;
+    min-width:0;
+    margin:0;
+    height:2.15rem;
+    cursor:pointer;
+    accent-color:var(--pick-accent);
+}
+.perlis-audio button:hover,.perlis-audio button[aria-expanded=true] {background:var(--pick-hover)}
+.perlis-audio button:active {filter:brightness(.85)}
+.perlis-audio :is(button,input):focus-visible {outline:2px solid var(--pick-accent);outline-offset:2px}
+@media(max-width:660px) {
+    .perlis-audio {top:5%;font-size:.78rem}
+    .sound-toggle {gap:.35rem;padding:0 .63rem}
+    .perlis-audio button {min-height:2.4rem}
+    .perlis-audio .sound-settings {width:2.45rem}
+    .perlis-stage:has(.picks-card:not([hidden])) .perlis-audio {top:auto;bottom:.75rem}
+    .perlis-stage:has(.picks-card:not([hidden])) .sound-settings {display:none}
+    .perlis-stage:has(.picks-card:not([hidden])) .sound-toggle {border-radius:2rem;width:2.6rem;height:2.6rem}
+    .perlis-stage:has(.picks-card:not([hidden])) .sound-toggle span {
+        position:absolute;
+        clip-path:inset(50%);
+        width:1px;
+        height:1px;
+        overflow:hidden;
+    }
+    .sound-panel {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        column-gap:1.15rem;
+        padding:.15rem 1rem .45rem;
+    }
+    .sound-panel[hidden] {display:none}
+    .sound-title {grid-column:1/-1}
+    .sound-panel label {grid-template-columns:1fr auto;gap:0;font-size:.75rem}
+    .sound-panel input {grid-column:1/-1;grid-row:2;height:1.9rem}
+}
+@media(max-width:359px) {
+    .perlis-audio {right:.5rem}
+    .sound-panel {right:.5rem}
+    .picks-trigger {left:.5rem}
+}

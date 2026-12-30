@@ -1,11 +1,16 @@
-import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
+import {perlisMixer} from './perlis-mixer.mjs';
+import {companions,prepareSpeech} from './perlis-companions.mjs?v=sound-1';
+import {visit} from './perlis-session.mjs';
+import {projectPicks} from './perlis-picks.mjs?v=sound-1';
 // Perlis footer. A stable seed keeps each composition consistent across themes.
 (() => {
     const canvas = document.getElementById('perlis');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const speech = prepareSpeech(canvas);
+    const speech = prepareSpeech(canvas,(...args)=>sound?.voice(...args));
+    const memory=visit();
+    const album=projectPicks(canvas,memory,speech,name=>sound?.effect(name));
     const tools = {pixel,oval,line,glow};
 
     const baseH = 160, skyPad = 56, H = baseH + skyPad, baseHorizon = 99, horizon = baseHorizon + skyPad, tau = Math.PI * 2;
@@ -48,6 +53,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
     const preset = params.get('scene');
     const preview = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(requestedTime) ? minutes(requestedTime)
         : Object.hasOwn(presets, preset) ? minutes(presets[preset]) : null;
+    const sound = perlisMixer(canvas,album,()=>preview ?? minutes(clock.format(new Date())));
 
     // Local art direction, not astronomical calculations. Interpolate through midnight.
     const blueHour = {
@@ -159,6 +165,13 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
         ctx.save();
         ctx.translate(round(x), floorY);
         ctx.scale(facing, 1);
+        if(cat.spin) ctx.translate(round(sin(t*7)*5),-round(abs(cos(t*7))*3));
+        if(cat.peek) {
+            ctx.translate(6+round(sin(t*4)*3),0);
+            ctx.beginPath();
+            ctx.rect(-2,-25,17,29);
+            ctx.clip();
+        }
         oval(ctx, '#07131a88', -1, 0, 10 - round(lift * .18), 2);
         ctx.translate(0, -round(lift));
         if (sleeping) {
@@ -179,7 +192,12 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             line(ctx, shade, -5, -4, -12, -3, 2);
             line(ctx, coat, -12, -3, tail, end, 2);
             pixel(ctx, bib, tail - 1, end, 2, 2);
-            if (cat.stretch) {
+            if(cat.loaf) {
+                oval(ctx, edge, -1, -5, 10, 6);
+                oval(ctx, coat, -1, -5, 9, 5);
+                for(let n=-7;n<=0;n+=3) pixel(ctx,shade,n,-9,2,4);
+                pixel(ctx,bib,2,-4,6,3);
+            } else if (cat.stretch) {
                 line(ctx,edge,-7,-10,6,-6,7);
                 line(ctx,coat,-7,-9,6,-5,5);
                 line(ctx,shade,-7,-7,-8,-2,3);
@@ -217,6 +235,14 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
                 pixel(ctx, bib, 3, -1, 3, 2);
             }
         }
+        if(cat.box) {
+            pixel(ctx,edge,-12,-10,25,12);
+            pixel(ctx,'#ba7040',-11,-9,23,10);
+            pixel(ctx,'#e6aa63',-12,-10,25,3);
+            pixel(ctx,'#935a39',5,-7,2,8);
+            pixel(ctx,'#ffefbc',-8,-6,6,4);
+            pixel(ctx,edge,-7,-5,4);
+        }
         if(cat.paw) {
             const reach=round(2*sin(7*t));
             line(ctx,shade,3,-7,10,-10+reach,3);
@@ -224,7 +250,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
         }
         const wash=cat.groom ? round(sin(cat.age*7)) : 0;
         const hx=sleeping ? 5 : cat.stretch ? 8 : walking || lift ? 6 : 2;
-        const hy=sleeping ? -5 : cat.stretch ? -8 : walking || lift ? -11 : cat.alert ? -15 : -14;
+        const hy=sleeping ? -5 : cat.loaf ? -10 : cat.box ? -13+round(sin(t*3)) : cat.stretch ? -8 : walking || lift ? -11 : cat.alert ? -15 : -14;
         ctx.translate(hx,hy+wash);
         // Triangular ears, tabby markings and a cream muzzle.
         for (const side of [-1, 1]) {
@@ -245,7 +271,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
         for (const side of [-1, 1]) {
             pixel(ctx, shade, side * 2, -4, 1, 2);
             pixel(ctx, shade, side < 0 ? -5 : 4, 1, 2);
-            if (sleeping || cat.groom || cat.stretch || cat.happy || t % 4.6 > 4.4) pixel(ctx, edge, side * 3 - 1, 0, 3);
+            if (sleeping || cat.yawn || cat.groom || cat.stretch || cat.happy || t % 4.6 > 4.4) pixel(ctx, edge, side * 3 - 1, 0, 3);
             else pixel(ctx, edge, side * 3, -1, 1, 2);
         }
         pixel(ctx, '#813934', 0, 1);
@@ -254,7 +280,17 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             pixel(ctx,bib,3,3-wash,4,3);
             if(wash>0) pixel(ctx,'#ff9183',1,3,3);
         }
-        if (cat.speaking && sin(t*24)>-.2) {
+        if(cat.carry==='gift') {
+            line(ctx,'#91d953',2,3,8,7,3);
+            pixel(ctx,'#d3fd86',5,5,4);
+        } else if(cat.carry==='pick') {
+            pixel(ctx,bib,0,3,10,8);
+            pixel(ctx,'#307786',1,4,8,5);
+            pixel(ctx,'#ffd486',2,5,2,2);
+        } else if(cat.yawn) {
+            oval(ctx,edge,0,3,2,2);
+            pixel(ctx,'#f18f85',-1,4,3);
+        } else if (cat.speaking && sin(t*24)>-.2) {
             pixel(ctx, edge, -1, 2, 3, 2);
             pixel(ctx, '#f69c83', 0, 3);
         }
@@ -538,7 +574,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
 
         const waves = [], leaves = [];
         const activity = preview===null ? null : params.get('activity');
-        const pair = companions(ctx,tools,speech,width,ground,treeX,reduced.matches,activity);
+        const pair = companions(ctx,tools,speech,width,ground,treeX,reduced.matches,activity,memory,album,sound);
         const drops = Array.from({length: floor(width / 4)}, () => ({
             x: rand() * width, y: rand() * H, speed: 75 + rand() * 45
         }));
@@ -551,6 +587,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
         }) || (abs(x - treeX) < 9 && y > ty(-68) && y <= rootY);
 
         function scatter(x, y, t) {
+            sound?.effect('tree');
             shake = t;
             for (let n = 0; n < 10; n++) {
                 const u = max(tx(-90), min(tx(78), x + (rand() - .5) * 38));
@@ -566,19 +603,23 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
                 at:leaf.start+fall-.28},t);
         }
         function splash(x, y, t) {
+            sound?.effect('water');
             waves.push({x, y, start: t});
             if (waves.length > 5) waves.shift();
         }
         function interact(x, y, t) {
             const {night, sunX, sunY, radius, darkness} = scene;
+            if(album.open) album.close();
             if (pair.hit(x,y,t,minute)) return;
             if (y >= ground(x)-2) {
                 pair.grass(x,t);
             } else if (onTree(x, y)) {
                 scatter(x, y, t);
             } else if (abs(x - house) < 19 && y > horizon - 20 && y < horizon + 3) {
+                sound?.effect('lamp');
                 manualLight = !(manualLight ?? (darkness >= .25));
             } else if (night && Math.hypot(x - sunX, y - sunY) < radius + 5) {
+                sound?.effect('moon');
                 moonPhase = (moonPhase + 1) % 4;
                 pair.lookUp(t);
             } else if (y < horizon - 4) {
@@ -614,6 +655,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
                 const x = leaf.x + age * leaf.drift + sway * 5;
                 const y = leaf.y + age * leaf.speed + 2 * sin(age * 6);
                 if (y >= ground(x) || age > 6) {
+                    sound?.effect('leaf');
                     leaves.splice(i, 1);
                     continue;
                 }
@@ -629,7 +671,11 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             // Brief passing shower, measured in visible scene time.
             const rain = !reduced.matches && activity==='rain' && t<12
                 ? smooth((12-t)/2) : max(0, min(1, (6 - abs(t % 108 - 65)) / 2));
-            if(pair.step(t,dt,scene,rain>0,minute,pointer)==='meteor') {
+            sound?.weather(minute,rain>0);
+            album.tick(t);
+            const event=pair.step(t,dt,scene,rain>0,minute,pointer);
+            if(event?.type==='splash') splash(event.x,horizon+16,t);
+            if(event==='meteor') {
                 skyTrail={x:width*.18,y:57,start:t,dir:1,meteor:true};
             }
             ctx.drawImage(sky, 0, 0);
@@ -665,6 +711,10 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             if (skyTrail) {
                 const age = t - skyTrail.start;
                 const {x, y, dir, meteor} = skyTrail;
+                if (meteor && !skyTrail.heard) {
+                    sound?.effect('star');
+                    skyTrail.heard=true;
+                }
                 if (meteor) {
                     for (let i = 0; i < 32; i++) {
                         const u = age - i * .009;
@@ -722,6 +772,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
                 ctx.drawImage(image, x + round(push), y + round(.62 * sin(t * 1.2 - phase)));
             };
             backCrowns.forEach(drawCrown);
+            if(cat.peek) drawTabby(cat,cat.floor,t,night);
             ctx.drawImage(trunk, 0, 0);
             frontCrowns.forEach(drawCrown);
 
@@ -790,6 +841,8 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             }
         }
         function keyAction(key, t) {
+            if(album.open && ['Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','c','f'].includes(key)) album.close();
+            if (key.toLowerCase()==='p') {album.show();return true;}
             if (key === 'ArrowLeft' || key === 'ArrowRight') {
                 pair.steer(key === 'ArrowLeft' ? -1 : 1,t);
             } else if (key === 'Enter' || key === ' ') pair.pet(t);
@@ -883,7 +936,7 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
             canvas.removeAttribute('aria-hidden');
             canvas.tabIndex = 0;
             canvas.setAttribute('role', 'button');
-            canvas.setAttribute('aria-label', 'Play with Faiz and Oyen. F to chat, C for a photo, Enter to pet Oyen, left or right to move him, up for leaves, down for ripples.');
+            canvas.setAttribute('aria-label', 'Play with Faiz and Oyen. F to chat, P for projects, C for a photo, Enter to pet Oyen, left or right to move him, up for leaves, down for ripples.');
         }
     }
 
@@ -910,6 +963,9 @@ import {companions,prepareSpeech} from './perlis-companions.mjs?v=hair-1';
     else window.addEventListener('resize', sync);
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     document.addEventListener('visibilitychange', sync);
-    window.addEventListener('pageshow', sync);
+    window.addEventListener('pageshow',event=>{
+        if(event.persisted) memory.restore();
+        sync();
+    });
     reduced.addEventListener('change', sync);
 })();

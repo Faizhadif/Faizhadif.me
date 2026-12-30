@@ -1,6 +1,32 @@
 // Keep lines short enough to read while the pair walks on small screens.
 // In an exchange, Faiz and Oyen take turns, starting with Faiz.
 export const lines = {
+    again: [
+        ["Oh, it's you again!", "Mrrrp!", "He saved you a spot."],
+        ["Back for another walk?", "Meow!", "We know the way."]
+    ],
+    rememberCat: [
+        ["Oyen, look who's back!", "Mrrrp!", "I think he remembers you."],
+        ["Someone missed you.", "Meow!", "Ready for another game?"]
+    ],
+    bashful: ["Okay, now I'm blushing.", "Hi again... camera shy today!"],
+    outtake: [
+        ["Just one photo, please.", "...", "Never mind."],
+        ["Look at the camera!", "Mrrp.", "There goes my model."]
+    ],
+    nudge: [
+        ["One second, Oyen.", "MEOW!", "Okay, phone away."],
+        ["Just checking a message.", "Mrrr?", "You're right. Break time."]
+    ],
+    solved: [
+        ["Finally!", "Meow?", "It was a missing bracket."],
+        ["It works!", "Mrrp!", "You can stop supervising now."]
+    ],
+    found: [
+        ["What did you find, Oyen?", "Meow!", "Oh, I built this one!"],
+        ["What's that?", "Mrrp!", "A pick from my portfolio!"]
+    ],
+    showWork: ["Want to see something I built?", "Here's one from my desk."],
     hello: [
         "Hey! You made it to the paddy fields.",
         "Hi, I'm Faiz. That's Oyen.",
