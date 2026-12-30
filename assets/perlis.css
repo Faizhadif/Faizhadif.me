@@ -26,3 +26,71 @@
     -webkit-mask-image: var(--perlis-fade);
     mask-image: var(--perlis-fade);
 }
+
+/* Keep the lettering at CSS resolution while the art uses the low-res canvas. */
+:root {
+    --perlis-paper: #fff9e6;
+    --perlis-ink: #102530;
+    --perlis-shadow: #061a2499;
+    --perlis-accent: #036149;
+    --perlis-cat: #ffe6bf;
+}
+.perlis-stage {
+    position: relative;
+    isolation: isolate;
+    line-height: 1;
+}
+.perlis-speech {
+    position: absolute;
+    z-index: 1;
+    width: max-content;
+    max-width: min(30ch, calc(100% - 24px));
+    padding: .65rem .9rem;
+    color: var(--perlis-ink);
+    background: var(--perlis-paper);
+    font: 600 clamp(.8125rem, 1vw, .975rem)/1.4 ui-monospace, Consolas, monospace;
+    letter-spacing: -.025em;
+    text-align: left;
+    box-shadow: 0 -3px var(--perlis-ink), 0 3px var(--perlis-ink),
+        -3px 0 var(--perlis-ink), 3px 0 var(--perlis-ink), 0 7px var(--perlis-shadow);
+    white-space: pre-wrap;
+    pointer-events: none;
+}
+.perlis-speech[data-voice="cat"] { --perlis-paper: var(--perlis-cat); }
+.perlis-speech::before, .perlis-speech::after {
+    content: "";
+    position: absolute;
+    left: clamp(12px, var(--tail), calc(100% - 12px));
+    transform: translateX(-50%);
+    top: 100%;
+    background: var(--perlis-ink);
+    height: 15px;
+    width: 21px;
+    clip-path: polygon(0 0,100% 0,100% 40%,80% 40%,80% 70%,60% 70%,60% 100%,40% 100%,40% 70%,20% 70%,20% 40%,0 40%);
+}
+.perlis-speech::after {
+    height: 11px;
+    width: 15px;
+    background: var(--perlis-paper);
+    top: calc(100% - 1px);
+}
+.perlis-rest { visibility: hidden; }
+.perlis-speech:has(.perlis-invite:not([hidden])) { pointer-events: auto; }
+.perlis-invite:not([hidden]) {
+    display: block;
+    color: var(--perlis-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-top: .35rem;
+}
+.perlis-invite::after { content: ""; position: absolute; inset: 0; }
+.perlis-invite:hover, .perlis-invite:focus-visible { color: var(--perlis-ink); }
+.perlis-invite:focus-visible { outline: 2px dashed currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+    .perlis-speech:not([hidden]) { animation: perlis-say .18s steps(3,end) both; }
+}
+@keyframes perlis-say {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

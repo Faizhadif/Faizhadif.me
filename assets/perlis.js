@@ -1,9 +1,12 @@
+import {companions,prepareSpeech} from './perlis-companions.mjs?v=field-1';
 // Perlis footer. A stable seed keeps each composition consistent across themes.
 (() => {
     const canvas = document.getElementById('perlis');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const speech = prepareSpeech(canvas);
+    const tools = {pixel,oval,line,glow};
 
     const baseH = 160, skyPad = 56, H = baseH + skyPad, baseHorizon = 99, horizon = baseHorizon + skyPad, tau = Math.PI * 2;
     const { sin, cos, round, floor, abs, min, max } = Math;
@@ -38,7 +41,7 @@
         timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     });
     const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-    // A preview freezes the lighting only. The footer clock always shows Malaysian time.
+    // A preview sets the time for the landscape and its routines. The footer clock always shows Malaysian time.
     const params = new URLSearchParams(location.search);
     const requestedTime = params.get('time');
     const presets = {dawn: '07:40', day: '13:00', sunset: '18:40', night: '01:30'};
@@ -163,16 +166,29 @@
             oval(ctx, coat, -1, -4, 9, 4);
             for (let i = -6; i < 1; i += 3) pixel(ctx, shade, i, -8, 1, 3);
             pixel(ctx, light, -5, -8, 5);
+            oval(ctx, shade, -3, -2, 7, 2);
+            pixel(ctx, light, -7, -3, 8);
+            pixel(ctx, bib, 1, -3, 3, 2);
+            ctx.translate(0,round(.55*sin(t*2)));
         } else {
             // The tail curls behind the body and sways from its base.
             const tail = -14 + round(sin(t * 2) * 2);
-            const end = walking ? -11 : -5;
+            const end = cat.alert ? -14 : cat.stretch ? -13 : walking ? -11 : -5+round(sin(t*2.1));
             line(ctx, edge, -5, -4, -12, -3, 4);
             line(ctx, edge, -12, -3, tail, end, 4);
             line(ctx, shade, -5, -4, -12, -3, 2);
             line(ctx, coat, -12, -3, tail, end, 2);
             pixel(ctx, bib, tail - 1, end, 2, 2);
-            if (walking || lift) {
+            if (cat.stretch) {
+                line(ctx,edge,-7,-10,6,-6,7);
+                line(ctx,coat,-7,-9,6,-5,5);
+                line(ctx,shade,-7,-7,-8,-2,3);
+                line(ctx,light,4,-4,12,-2,3);
+                pixel(ctx,bib,11,-1,4,2);
+                pixel(ctx,bib,-10,-1,4,2);
+                pixel(ctx,shade,-5,-9,2,3);
+                pixel(ctx,shade,-1,-8,2,3);
+            } else if (walking || lift) {
                 for (const base of [-6, 4]) {
                     for (const side of [-1, 1]) {
                         const phase = stride + (base < 0 ? 2.4 : 0);
@@ -182,7 +198,7 @@
                         pixel(ctx, side < 0 ? light : bib, base + dx - 1, dy, 3);
                     }
                 }
-                ctx.translate(0, round(.6 * sin(2 * stride)));
+                ctx.translate(0, cat.crouch ? 2 : round(.6 * sin(2 * stride)));
                 oval(ctx, edge, -1, -7, 9, 5);
                 oval(ctx, coat, -1, -7, 8, 4);
                 for (let i = -6; i <= 0; i += 3) pixel(ctx, shade, i, -10, 1, 3);
@@ -201,11 +217,20 @@
                 pixel(ctx, bib, 3, -1, 3, 2);
             }
         }
-        ctx.translate(sleeping ? 5 : walking || lift ? 6 : 2, sleeping ? -5 : walking || lift ? -11 : -14);
+        if(cat.paw) {
+            const reach=round(2*sin(7*t));
+            line(ctx,shade,3,-7,10,-10+reach,3);
+            pixel(ctx,bib,9,-11+reach,4,3);
+        }
+        const wash=cat.groom ? round(sin(cat.age*7)) : 0;
+        const hx=sleeping ? 5 : cat.stretch ? 8 : walking || lift ? 6 : 2;
+        const hy=sleeping ? -5 : cat.stretch ? -8 : walking || lift ? -11 : cat.alert ? -15 : -14;
+        ctx.translate(hx,hy+wash);
         // Triangular ears, tabby markings and a cream muzzle.
         for (const side of [-1, 1]) {
             for (let i = 0; i < 5; i++) {
-                const left = side < 0 ? -5 : 5 - i;
+                const flick=cat.twitch && sin(13*t+side*2)>.05;
+                const left = (side < 0 ? -5 : 5 - i)+(flick ? side*round((4-i)/2) : 0);
                 pixel(ctx, edge, left, i - 7, i + 1);
                 if (i > 1) pixel(ctx, i > 2 ? '#ffb397' : light, left + 1, i - 7, i - 1);
             }
@@ -220,10 +245,19 @@
         for (const side of [-1, 1]) {
             pixel(ctx, shade, side * 2, -4, 1, 2);
             pixel(ctx, shade, side < 0 ? -5 : 4, 1, 2);
-            if (sleeping || t % 4.6 > 4.4) pixel(ctx, edge, side * 3 - 1, 0, 3);
+            if (sleeping || cat.groom || cat.stretch || cat.happy || t % 4.6 > 4.4) pixel(ctx, edge, side * 3 - 1, 0, 3);
             else pixel(ctx, edge, side * 3, -1, 1, 2);
         }
         pixel(ctx, '#813934', 0, 1);
+        if(cat.groom) {
+            line(ctx,coat,2,10,5,4-wash,3);
+            pixel(ctx,bib,3,3-wash,4,3);
+            if(wash>0) pixel(ctx,'#ff9183',1,3,3);
+        }
+        if (cat.speaking && sin(t*24)>-.2) {
+            pixel(ctx, edge, -1, 2, 3, 2);
+            pixel(ctx, '#f69c83', 0, 3);
+        }
         if (sleeping) {
             const y = -11 - floor(t % 2 * 2);
             pixel(ctx, bib, 4, y, 3);
@@ -503,16 +537,13 @@
         }));
 
         const waves = [], leaves = [];
-        const home = treeX - min(48, width * .13);
+        const activity = preview===null ? null : params.get('activity');
+        const pair = companions(ctx,tools,speech,width,ground,treeX,reduced.matches,activity);
         const drops = Array.from({length: floor(width / 4)}, () => ({
             x: rand() * width, y: rand() * H, speed: 75 + rand() * 45
         }));
-        const cat = {x: home, target: home, stride: 0, facing: -1, lift: 0, jump: -1,
-            rest: 0, walking: false, sleeping: false, speed: 24, chase: false};
-        let previous, skyTrail, shake = -2, wind = 0, raining = false, firstWalk = true;
-        const clampX = x => max(17, min(width - 18, x));
-        const paws = () => ground(round(cat.x)) + 5;
-        const onCat = (x, y) => abs(x - cat.x) <= 16 && abs(y - (paws() - cat.lift - 10)) <= 15;
+        const {cat} = pair;
+        let previous, skyTrail, shake = -2, wind = 0;
         const onTree = (x, y) => scene.crowns.some(c => {
             const dx = (x - c.x) / c.image.width - .5;
             const dy = (y - c.y) / c.image.height - .5;
@@ -528,35 +559,33 @@
                     drift: rand() * 22 - 6, phase: rand() * tau});
             }
             if (leaves.length > 40) leaves.splice(0, leaves.length - 40);
+            // Aim a jump at a real falling leaf near Oyen's landing spot.
+            const leaf=leaves.at(-1);
+            const fall=max(.55,(ground(leaf.x)-32-leaf.y)/leaf.speed);
+            pair.catchLeaf({x:leaf.x+leaf.drift*fall+sin(fall*4+leaf.phase)*5,
+                at:leaf.start+fall-.28},t);
         }
         function splash(x, y, t) {
             waves.push({x, y, start: t});
             if (waves.length > 5) waves.shift();
         }
-        function callCat(x, t) {
-            cat.target = clampX(x);
-            cat.speed = 89;
-            firstWalk = false;
-            cat.chase = false;
-            cat.sleeping = false;
-            cat.rest = t;
-        }
         function interact(x, y, t) {
             const {night, sunX, sunY, radius, darkness} = scene;
-            if (onCat(x, y)) {
-                callCat(cat.x, t);
-                if (!cat.lift) cat.jump = t;
+            if (pair.hit(x,y,t,minute)) return;
+            if (y >= ground(x)-2) {
+                pair.grass(x,t);
             } else if (onTree(x, y)) {
                 scatter(x, y, t);
             } else if (abs(x - house) < 19 && y > horizon - 20 && y < horizon + 3) {
                 manualLight = !(manualLight ?? (darkness >= .25));
             } else if (night && Math.hypot(x - sunX, y - sunY) < radius + 5) {
                 moonPhase = (moonPhase + 1) % 4;
+                pair.lookUp(t);
             } else if (y < horizon - 4) {
                 skyTrail = {x, y: max(44, min(horizon - 26, y)), start: t, dir: x < width / 2 ? 1 : -1, meteor: darkness > .4};
             } else {
                 if (y < ground(x) - 1) splash(x, max(horizon + 3, y), t);
-                callCat(x, t);
+                pair.grass(x,t);
             }
         }
         function drawWater(t) {
@@ -592,42 +621,17 @@
                 pixel(ctx, p.leaves[4], x + 1, y + Math.sign(sway), 2);
             }
         }
-        function stepCat(t, dt, rain) {
-            const idle = t - cat.rest;
-            const sleepAfter = 12 - 7 * scene.darkness;
-            const walkAfter = firstWalk ? 3 : 15 + 13 * scene.darkness;
-            if (rain && !raining && idle > 1) {
-                callCat(treeX - 17, t);
-            } else if (!rain && !cat.walking && idle > walkAfter) {
-                callCat(abs(cat.x - home) > 24 ? home : home - min(80, width * .22), t);
-                cat.speed = 24;
-                cat.chase = scene.darkness > .4;
-            } else if (idle > sleepAfter && !cat.walking) cat.sleeping = true;
-            raining = rain > 0;
-            const dx = cat.target - cat.x;
-            const step = min(abs(dx), dt * cat.speed);
-            cat.walking = abs(dx) > .5;
-            if (cat.walking) {
-                cat.facing = Math.sign(dx);
-                cat.x += cat.facing * step;
-                cat.stride += step * .45;
-                cat.rest = t;
-            } else if (cat.chase) {
-                cat.jump = t;
-                cat.chase = false;
-            }
-            const age = (t - cat.jump) / .63;
-            cat.lift = age < 1 ? 4 * age * (1 - age) * 17 : 0;
-        }
         function draw(t, pointer, light) {
             const {p, ink, sky, stars, clouds, valley, bank, trunk, backCrowns, frontCrowns, grasses,
                 radius, sunX, sunY, night, darkness, intensity, daylight, fog} = scene;
             const dt = min(.1, t - (previous ?? t));
-            if (previous == null) cat.rest = t;
             previous = t;
             // Brief passing shower, measured in visible scene time.
-            const rain = max(0, min(1, (6 - abs(t % 108 - 65)) / 2));
-            stepCat(t, dt, rain);
+            const rain = !reduced.matches && activity==='rain' && t<12
+                ? smooth((12-t)/2) : max(0, min(1, (6 - abs(t % 108 - 65)) / 2));
+            if(pair.step(t,dt,scene,rain>0,minute,pointer)==='meteor') {
+                skyTrail={x:width*.18,y:57,start:t,dir:1,meteor:true};
+            }
             ctx.drawImage(sky, 0, 0);
             if (moonPhase && night) {
                 ctx.globalAlpha = intensity;
@@ -741,11 +745,11 @@
                 line(ctx, p.leaves[shade], x, y, tip, top);
                 if (stalk) pixel(ctx, p.leaves[shade + 1], tip, top - 1, 1, 2);
             }
-            drawTabby(cat, paws(), t, night);
+            pair.draw(t,night,drawTabby);
             if (darkness > 0) {
-                if (cat.chase || cat.lift) {
+                if (cat.chase) {
                     const x = cat.x + cat.facing * (cat.walking ? 16 : 5);
-                    ctx.drawImage(spark, round(x) - 6, paws() - 32 + round(4 * sin(t * 5)));
+                    ctx.drawImage(spark, round(x) - 6, cat.floor - 32 + round(4 * sin(t * 5)));
                 }
                 for (const fly of flies) {
                     const {x, y, phase, speed} = fly;
@@ -787,8 +791,10 @@
         }
         function keyAction(key, t) {
             if (key === 'ArrowLeft' || key === 'ArrowRight') {
-                callCat(cat.x + (key === 'ArrowLeft' ? -40 : 40), t);
-            } else if (key === 'Enter' || key === ' ') interact(cat.x, paws() - 9, t);
+                pair.steer(key === 'ArrowLeft' ? -1 : 1,t);
+            } else if (key === 'Enter' || key === ' ') pair.pet(t);
+            else if (key.toLowerCase()==='f') pair.greet(t,minute);
+            else if (key.toLowerCase()==='c') pair.snap(t);
             else if (key === 'ArrowUp') scatter(treeX, ty(-68), t);
             else if (key === 'ArrowDown') splash(scene.sunX, horizon + 14, t);
             else return false;
@@ -854,6 +860,7 @@
     canvas.addEventListener('pointermove', event => {
         if (!reduced.matches && event.pointerType !== 'touch') point(event);
     }, {passive: true});
+    canvas.addEventListener('pointerleave',()=>{pointer.until=0;});
     // Native clicks also cover taps, without intercepting a swipe to scroll.
     canvas.addEventListener('click', event => {
         if (reduced.matches || !renderer) return;
@@ -876,7 +883,7 @@
             canvas.removeAttribute('aria-hidden');
             canvas.tabIndex = 0;
             canvas.setAttribute('role', 'button');
-            canvas.setAttribute('aria-label', 'Play in the Perlis landscape. Enter to jump, left or right to move the cat, up for leaves, down for ripples.');
+            canvas.setAttribute('aria-label', 'Play with Faiz and Oyen. F to chat, C for a photo, Enter to pet Oyen, left or right to move him, up for leaves, down for ripples.');
         }
     }
 

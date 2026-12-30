@@ -1,0 +1,173 @@
+/* Hallmark · theme: custom Emerald · scope: component · signature: miniature Perlis */
+:root {
+    --town-night: #2755789c;
+    --town-day: #43839955;
+    --town-pin-edge: #defff49c;
+    --town-pin-ink: #eafff7;
+    --town-pin-base: linear-gradient(145deg, #274d46, #091713 75%);
+    --town-pin-shadow: 0 4px 9px #061b1466;
+}
+.services {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.services h2 { align-self: end; text-wrap: balance; }
+.service-list { align-self: start; margin-top: .45rem; }
+.service { position: relative; padding: 1.25rem 0; }
+.service + .service { border-top: 1px solid var(--panel-edge); }
+.service-list .service h3 { font-size: clamp(1.25rem, 1.95vw, 1.65rem); font-weight: 600; }
+.service button {
+    display: flex;
+    gap: .85rem;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    letter-spacing: inherit;
+}
+.services button { cursor: pointer; }
+.service button::before { content: ""; position: absolute; inset: .35rem 0; }
+.services button:focus-visible { outline: 2px solid var(--portfolio-focus); outline-offset: 3px; }
+.service button span, .town-pin span {
+    font: 500 .8rem/1 var(--font-mono);
+    letter-spacing: 0;
+    color: var(--portfolio-accent);
+}
+.service button i { color: var(--portfolio-text-muted); margin-left: auto; font-size: 1rem; }
+.service:has(button) p { margin-left: 1.9rem; }
+.service-list .service p { margin-top: .45rem; font-size: 1rem; line-height: 1.55; }
+.service:is(.watching,:hover,:focus-within) button,
+.service button[aria-pressed="true"], .service button[aria-pressed="true"] i { color: var(--portfolio-accent); }
+.service:active button { opacity: .78; }
+.services .home-note { max-width: none; font-size: .94rem; }
+.services .home-note a { display: inline-block; color: var(--portfolio-accent); }
+.services .home-note a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.town {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    min-width: 0;
+    position: relative;
+    isolation: isolate;
+}
+.town::before {
+    content: "";
+    position: absolute;
+    inset: 5% -5% 6%;
+    z-index: -1;
+    background: radial-gradient(ellipse, var(--leaf), transparent 70%);
+    pointer-events: none;
+}
+.town-view { position: relative; aspect-ratio: 1.19; overflow: clip; scroll-margin-top: 7rem; }
+.town-view :is(canvas,img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+                linear-gradient(to bottom, transparent, black 4%, black 90%, transparent);
+    mask-composite: intersect;
+}
+.town-view img { top: auto; height: var(--town-field, 83.76%); }
+.town-view canvas { touch-action: pan-y pinch-zoom; }
+:root[data-theme="light"] .town-view[data-sky]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 39%;
+    background: radial-gradient(ellipse, var(--sky-tint, var(--town-day)), transparent 70%);
+    pointer-events: none;
+}
+:root[data-theme="light"] .town-view[data-sky="night"] { --sky-tint: var(--town-night); }
+@media (min-width: 900px) {
+    #services-title { scroll-margin-top: 11rem; }
+}
+/* The visible sun and moon are voxel meshes. This matching target also works with a keyboard. */
+.town-sky {
+    position: absolute;
+    width: max(44px, 9%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+}
+.town-view[data-sky="day"] .town-sky { width: max(44px, 13.5%); }
+.town-sky:is(:hover,:focus-visible) { box-shadow: inset 0 0 0 1px var(--town-pin-edge); }
+.town-sky:active { box-shadow: inset 0 0 0 2px var(--portfolio-accent); }
+.town-pin {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -100%);
+    border-radius: 50%;
+}
+.town-pin span {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--town-pin-edge);
+    background: var(--town-pin-base);
+    border-radius: 50%;
+    box-shadow: var(--shine), var(--town-pin-shadow);
+    color: var(--town-pin-ink);
+}
+.town-pin::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    border: 4px solid transparent;
+    border-top-color: var(--town-pin-ink);
+    border-bottom: 0;
+}
+.town-pin:is(.watching,:hover,:focus-visible,[aria-pressed="true"]) span {
+    background: var(--button);
+    color: var(--button-ink);
+    box-shadow: var(--button-shadow);
+}
+.town-pin:active span { transform: scale(.92); }
+.services .town figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font: 500 .88rem/1.5 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+    margin-top: .25rem;
+    min-height: 44px;
+}
+.town figcaption span:first-child { color: var(--portfolio-text-primary); }
+.town figcaption .bi-geo-alt { color: var(--portfolio-accent); }
+.town figcaption button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--frost), var(--tint);
+    border: 1px solid var(--edge);
+    color: var(--portfolio-text-primary);
+    font-size: 1rem;
+    box-shadow: var(--shine);
+}
+.town figcaption button:hover { color: var(--portfolio-accent); }
+.town figcaption button:active { transform: scale(.94); }
+.town [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .town-pin span { transition: transform .2s ease-out; }
+}
+@media (width < 900px) {
+    .services { grid-template-columns: minmax(0, 1fr); }
+    .town { width: min(100%, 35rem); justify-self: center; grid-area: auto; margin-top: .75rem; }
+    .service-list { margin-top: .25rem; }
+    .service-list .service h3 { font-size: clamp(1.17rem, 4.8vw, 1.5rem); }
+}
+@media (max-width: 520px) {
+    .town { width: calc(100% + 1.5rem); }
+    .town-pin span { width: 1.75rem; font-size: .7rem; }
+    .town-pin::after { bottom: 3px; }
+    .services .town figcaption { gap: .6rem; font-size: .8rem; }
+    .service { padding-block: 1rem; }
+    .service-list .service p { font-size: .9375rem; }
+}

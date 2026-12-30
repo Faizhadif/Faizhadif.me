@@ -32,12 +32,14 @@
 <link href="assets/emerald.css" rel="stylesheet" />
     <script defer src="assets/emerald.js"></script>
     <link href="assets/showcase.css?v=20261227-1" rel="stylesheet" />
-    <script defer src="assets/showcase.js?v=services-2"></script>
-    <link rel="stylesheet" href="assets/home.css?v=process-1" />
+    <script defer src="assets/showcase.js?v=town-1"></script>
+    <link rel="stylesheet" href="assets/home.css?v=life-1" />
+    <link rel="stylesheet" href="assets/town.css?v=sky-1" />
+    <script type="module" src="assets/town.js?v=sky-1"></script>
     <link rel="stylesheet" href="assets/process.css?v=8" />
     <script defer src="assets/process.js?v=10"></script>
-    <link rel="stylesheet" href="assets/perlis.css?v=8" />
-    <script defer src="assets/perlis.js?v=live-2"></script>
+    <link rel="stylesheet" href="assets/perlis.css?v=life-1" />
+    <script type="module" src="assets/perlis.js?v=field-1"></script>
     <script defer src="assets/brief.js"></script>
     <script defer src="assets/print-demo.js"></script>
 </head>
@@ -309,43 +311,36 @@
             </div>
         </section>
         <section class="home-section" aria-labelledby="services-title">
-            <div class="home-wrap home-split services">
-                <div>
-                    <h2 id="services-title">What I Do</h2>
-                    <p class="home-note">Need help with an existing site? We can discuss maintenance too.</p>
-                    <div class="service-stage"></div>
-                </div>
+            <div class="home-wrap services">
+                <h2 id="services-title">What I Do</h2>
+                <figure class="town">
+                    <div class="town-view">
+                        <img src="assets/little-perlis.png" loading="lazy" decoding="async"
+                            alt="Little Perlis, a miniature town with a web studio, a shop and a systems office among rice fields." />
+                        <canvas hidden aria-hidden="true"></canvas>
+                        <button type="button" class="town-sky" hidden aria-label="Preview the sky"></button>
+                        <div class="town-pins"></div>
+                    </div>
+                    <figcaption>
+                        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Little Perlis</span>
+                        <span class="town-time" hidden></span>
+                        <button type="button" class="town-reset" hidden aria-label="Show the whole town" title="Show the whole town"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+                    </figcaption>
+                </figure>
                 <div class="service-list">
                     <div class="service">
-                        <div class="service-copy">
-                            <h3><span aria-hidden="true">01</span>Website Development</h3>
-                            <p>Business websites, portfolios and landing pages that explain what you offer and how to reach you.</p>
-                        </div>
-                        <a id="service-proj3" class="service-preview" href="https://thedheducation.com" data-work="proj3"
-                            data-modal-open="featuredProject" aria-haspopup="dialog">
-                            <span class="service-bar">DH Education<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
-                        </a>
+                        <h3>Website Development</h3>
+                        <p>Business websites, portfolios and landing pages that show what you offer and how to reach you.</p>
                     </div>
                     <div class="service">
-                        <div class="service-copy">
-                            <h3><span aria-hidden="true">02</span>E-commerce</h3>
-                            <p>Online stores with product options, shopping carts and checkout.</p>
-                        </div>
-                        <a id="service-proj1" class="service-preview" href="https://bannerkangaq.com" data-work="proj1"
-                            data-modal-open="featuredProject" aria-haspopup="dialog">
-                            <span class="service-bar">Banner Kangaq<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
-                        </a>
+                        <h3>E-commerce</h3>
+                        <p>Online stores where customers can compare options, fill their cart and check out.</p>
                     </div>
                     <div class="service">
-                        <div class="service-copy">
-                            <h3><span aria-hidden="true">03</span>Custom Web Systems</h3>
-                            <p>Dashboards and tools for your team to prepare quotes, track orders or manage projects.</p>
-                        </div>
-                        <a id="service-proj9" class="service-preview" href="https://renoplusmanagement.com" data-work="proj9"
-                            data-modal-open="featuredProject" aria-haspopup="dialog">
-                            <span class="service-bar">RenoPlus Management<span>View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span>
-                        </a>
+                        <h3>Custom Web Systems</h3>
+                        <p>Dashboards and tools for your team to prepare quotes, track orders or manage projects.</p>
                     </div>
+                    <p class="home-note">Already have a site? <a href="#start-project">Ask about maintenance <i class="bi bi-arrow-down" aria-hidden="true"></i></a></p>
                 </div>
             </div>
         </section>
